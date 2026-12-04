@@ -1,0 +1,758 @@
+Running /data1/cycheng2/st-bench/asm/frame-compare/yamls/tdm3-loopmodel-frame-debug.yaml in container cy_mi450
+Git commit: 46466f0b657db0606bc6295513dc166c790705a2
+YAML: /data1/cycheng2/st-bench/asm/frame-compare/yamls/tdm3-loopmodel-frame-debug.yaml
+Validation: disabled
+Execution mode: docker
+Container: cy_mi450
+
+
+################################################################################
+#
+#  TensileLite v5.0.0
+#  OutputPath: /data1/cycheng2/st-bench/asm/frame-compare/run/loopmodel/tdm3-loopmodel-frame-debug.out
+#  Config: /data1/cycheng2/st-bench/asm/frame-compare/yamls/tdm3-loopmodel-frame-debug.yaml
+#  Date & Time: 04/12/2026 09:16:04
+#
+################################################################################
+
+# Restoring default globalParameters
+# Code Object Version: 4
+# Detected GPU 0: gfx1250
+Tensile::WARNING: HardwareMonitor currently disabled for gfx950 and gfx1250
+Capability                  gfx1250
+HasMFMA_bf16_1k             -      
+HasWMMA_AccImmZero          1      
+HasAddLshl                  1      
+HasAtomicAdd                1      
+HasAtomicPkAddBF16          1      
+HasBF16CVT                  1      
+HasClusterBarrier           1      
+HasCvtFP8toF16              1      
+HasCvtScalePk8Bf8F32        1      
+HasCvtScalePk8Fp8F32        1      
+HasDLCModifier              -      
+HasDirectToLds              -      
+HasDirectToLdsx4            -      
+HasExplicitCO               1      
+HasExplicitNC               1      
+HasGLCModifier              -      
+HasGLTr16B128               -      
+HasGLTr8B64                 -      
+HasGlobalPrefetch           1      
+HasLDSTr                    1      
+HasLDSTrB128B16             1      
+HasLDSTrB64B16              -      
+HasLDSTrB64B4               1      
+HasLDSTrB64B8               1      
+HasLDSTrB96B6               1      
+HasLshlOr                   1      
+HasMFMA                     -      
+HasMUBUFConst               -      
+HasMovRelsD2B32             1      
+HasNTModifier               -      
+HasNVModifier               1      
+HasNewBarrier               1      
+HasPartialOOB               -      
+HasPkF16CVT                 1      
+HasSAtomic                  -      
+HasSC0Modifier              -      
+HasSCMPK                    -      
+HasSCOPEModifier            1      
+HasSMFMA                    -      
+HasSMulHi                   1      
+HasSWMMAC                   1      
+HasScalarStore              -      
+HasScaleSRPk8Cvt            1      
+HasTDM                      1      
+HasTHModifier               1      
+HasVMaximumMinimumF32       1      
+HasVgprMSB                  1      
+HasVgprMSB16                1      
+HasWMMA                     1      
+HasXcnt                     1      
+MaxDscnt                    1      
+MaxKmcnt                    1      
+MaxLoadcnt                  1      
+MaxStorecnt                 1      
+MaxXcnt                     1      
+SeparateLGKMcnt             1      
+SeparateVMcnt               1      
+SeparateVscnt               -      
+ShortBranchMaxLength        1      
+SupportedISA                1      
+SupportedSource             1      
+HasWMMA_V1                  -      
+HasWMMA_V2                  -      
+HasWMMA_V3                  1      
+s_delay_alu                 1      
+v_prng_b32                  1      
+v_mov_b64                   1      
+HasMFMA_b8                  -      
+v_dot2_f32_bf16             -      
+v_dot2c_f32_bf16            -      
+HasMFMA_explictB            -      
+Hascvtfp8_f16               -      
+v_dot2_f32_f16              -      
+v_dot2c_f32_f16             -      
+v_fma_f16                   1      
+v_fmac_f16                  -      
+v_mac_f16                   -      
+v_pk_fma_f16                1      
+v_pk_fmac_f16               -      
+v_dual_fmac_f32             1      
+v_fma_f32                   1      
+v_fma_mix_f32               1      
+v_fmac_f32                  1      
+v_mac_f32                   -      
+v_mad_mix_f32               -      
+v_pk_add_f32                1      
+v_pk_fma_f32                1      
+v_pk_mul_f32                1      
+HasMFMA_f64                 -      
+HasWMMA_V3_f64              -      
+v_fma_f64                   1      
+HasMFMA_f8                  -      
+HasMFMA_f8f6f4              -      
+HasWMMA_f8f6f4              1      
+HasSWMMAC_gfx1250           1      
+HasAdd_PC_i64               -      
+VOP3v_dot4_i32_i8           1      
+v_dot4_i32_i8               -      
+v_dot4c_i32_i8              -      
+Hascvtf16_fp8_sf32          -      
+s_add_u64                   1      
+s_sub_u64                   1      
+v_add_nc_u64                1      
+HasMFMA_xf32                -      
+ArchAccUnifiedRegs          -      
+CMPXWritesSGPR              -      
+CacheLineBytes              1      
+CrosslaneWait               -      
+DSLow16NotPreserve          1      
+DefaultScopeIsCULocal       1      
+DeviceLDS                   1      
+EnableXnackReplay           1      
+F32XEmulationInfSupport     1      
+HasAccCD                    -      
+HasEccHalf                  1      
+HasF32XEmulation            1      
+HasFP8_OCP                  1      
+HasInvWbDevFences           1      
+HasMXScaleSwizzle           1      
+HasSchedMode                1      
+HasVALUReadSGPRHazard       -      
+HasWave32                   1      
+HasWavefrontSize32Directive -      
+HasWmmaArbStallBit          1      
+HasXCDSplitL2               -      
+LDSBankCount                1      
+LDSBankWidth                1      
+LdsGranularity              1      
+MTypeNC                     -      
+MaxSgprPreload              1      
+MaxWavesPerSimd             1      
+MfmaToAccReadLatency        -      
+NoSDWA                      1      
+NumXCD                      1      
+RequiresXCntForVolatileVMEM 1      
+SDWAWait                    1      
+SgprPreloadPad              -      
+TransOpWait                 1      
+VOP3ByteSel                 1      
+VgprBank                    1      
+Waitcnt0Disabled            -      
+WmmaArbStallBitOffset       1      
+WorkGroupIdFromTTM          1      
+# Found ROCm version 7.2.53150
+# Command-line override: CodeObjectVersion
+Overriding CodeObjectVersion=4
+Overriding PrebuiltClient=/data1/cycheng2/rocm-libraries/projects/hipblaslt/tensilelite/new_dbg_build_mi450/tensilelite/client/tensilelite-client
+Overriding NumElementsToValidate=0
+Overriding NumElementsToValidateWinner=0
+
+################################################################################
+# Converting Config to BenchmarkProcess Object
+################################################################################
+
+# Filling in Parameters With Defaults
+# Convert Parameters to Benchmark Step(s)
+# Benchmark Final
+# NumBenchmarkSteps: 1
+
+################################################################################
+# Done Creating BenchmarkProcess Object
+################################################################################
+
+
+################################################################################
+# Benchmark Step: Cijk_Alik_Bljk_BBS_BH_UserArgs_00_00 - 00_Final 2.415s
+# Num Sizes: 1
+# Factor Dim steps: 0
+# Bias Type steps: 0
+# Activation steps: 0
+# ICacheFlush steps: 1
+# Fork Parameters:
+#     GlobalSplitU: [1, 2]
+#     1LDSBuffer: [0, 1]
+# Enumerating Solutions (Parallel)
+|/-\*
+[||||||||||||||||||                                                       ]  25%[||||||||||||||||||||||||||||||||||||                                     ]  50%[||||||||||||||||||||||||||||||||||||||||||||||||||||||                   ]  75%[|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||] 100% (0.0 secs elapsed)
+# Actual Solutions: 2 / 4 after SolutionStructs
+
+[||||||||||||||||||||||||||||||||||||                                     ]  50%[|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||] 100% (0.0 secs elapsed)
+Number of duplicate kernels: 1
+buildSourceCodeObjectFile time (s): 0.01  [cache hit]
+################################################################################
+# Cijk_Alik_Bljk_BBS_BH_UserArgs_00_00
+# 00_Final: End - 2.782s
+################################################################################
+
+[gir-haz] fn=temp counter=tensor kind=0 crossAgent=1 gap=2 prod=entry#0/act0 cons=label_skipPGR2_2#18/act139 anchor=label_skipPGR2_2#18 anchorGap=2
+[gir-haz] fn=temp counter=tensor kind=0 crossAgent=1 gap=2 prod=entry#0/act0 cons=label_skipPGR2_2#18/act139 anchor=label_skipPGR2_2#18 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#48/act31 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#49/act31 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#50/act32 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#51/act32 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#54/act35 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#55/act35 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#56/act36 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#57/act36 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#70/act47 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#71/act47 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#72/act48 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#73/act48 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#74/act49 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#75/act49 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#76/act50 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#77/act50 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#32/act18 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#33/act18 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#38/act23 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#39/act23 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#44/act28 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#45/act28 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#60/act39 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#61/act39 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#64/act42 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#65/act42 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#78/act51 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#79/act51 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#80/act52 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#81/act52 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#82/act53 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#83/act53 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=tensor kind=0 crossAgent=1 gap=2 prod=entry_1#0/act135 cons=label_LoopBeginL#32/act18 anchor=label_LoopBeginL#24 anchorGap=2
+[gir-haz] fn=temp counter=tensor kind=0 crossAgent=1 gap=1 prod=label_LoopBeginL#1/act3 cons=label_LoopBeginL#32/act18 anchor=label_LoopBeginL#24 anchorGap=1
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#18/act139 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#19/act139 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#22/act141 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#23/act141 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#24/act142 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#25/act142 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#26/act143 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#27/act143 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#34/act147 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#35/act147 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#38/act149 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#39/act149 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#40/act150 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#41/act150 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#42/act151 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#43/act151 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#48/act31 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#49/act31 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#50/act32 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#51/act32 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#54/act35 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#55/act35 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#56/act36 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#57/act36 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#70/act47 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#71/act47 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#72/act48 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#73/act48 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#74/act49 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#75/act49 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#76/act50 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#77/act50 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#20/act140 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#21/act140 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#28/act144 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#29/act144 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#30/act145 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#31/act145 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#32/act146 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#33/act146 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#36/act148 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#37/act148 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#44/act152 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#45/act152 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#46/act153 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#47/act153 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#48/act154 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#49/act154 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#32/act18 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#33/act18 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#38/act23 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#39/act23 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#44/act28 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#45/act28 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#60/act39 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#61/act39 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#64/act42 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#65/act42 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#78/act51 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#79/act51 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#80/act52 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#81/act52 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#82/act53 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#83/act53 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=tensor kind=0 crossAgent=1 gap=1 prod=label_LoopBeginL#1/act3 cons=label_LoopBeginL#32/act18 anchor=label_LoopBeginL#24 anchorGap=1
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#48/act31 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#49/act31 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#50/act32 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#51/act32 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#54/act35 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#55/act35 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#56/act36 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#57/act36 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#70/act47 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#71/act47 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#72/act48 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#73/act48 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#74/act49 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#75/act49 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#76/act50 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#77/act50 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#32/act18 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#33/act18 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#38/act23 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#39/act23 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#44/act28 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#45/act28 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#60/act39 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#61/act39 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#64/act42 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#65/act42 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#78/act51 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#79/act51 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#80/act52 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#81/act52 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#82/act53 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#83/act53 cons=label_LoopBeginL#1/act3 anchor=label_LoopBeginL#1 anchorGap=2
+[gir-haz] fn=temp counter=tensor kind=0 crossAgent=1 gap=1 prod=label_LoopBeginL#1/act3 cons=label_LoopBeginL#32/act18 anchor=label_LoopBeginL#24 anchorGap=1
+[gir-haz] fn=temp counter=tensor kind=0 crossAgent=1 gap=1 prod=label_LoopBeginL#1/act3 cons=label_LoopEndL#13/act67 anchor=label_LoopEndL#5 anchorGap=1
+[gir-haz] fn=temp counter=tensor kind=0 crossAgent=1 gap=1 prod=label_LoopBeginL#1/act3 cons=label_LoopEndL#13/act67 anchor=label_LoopEndL#5 anchorGap=1
+[gir-haz] fn=temp counter=tensor kind=0 crossAgent=1 gap=1 prod=label_LoopBeginL#1/act3 cons=label_LoopEndL#13/act67 anchor=label_LoopEndL#5 anchorGap=1
+[gir-haz] fn=temp counter=tensor kind=0 crossAgent=1 gap=2 prod=entry_1#0/act135 cons=label_LoopEndL#13/act67 anchor=label_LoopEndL#5 anchorGap=2
+[gir-wait] fn=temp anchor=label_skipPGR2_2#18 counter=tensor wait=1 <- entry#0
+[gir-wait] fn=temp anchor=label_LoopBeginL#1 counter=ds wait=32 <- label_skipPGR2_2#18 <- label_skipPGR2_2#19 <- label_skipPGR2_2#20 <- label_skipPGR2_2#21 <- label_skipPGR2_2#22 <- label_skipPGR2_2#23 <- label_skipPGR2_2#24 <- label_skipPGR2_2#25 <- label_skipPGR2_2#26 <- label_skipPGR2_2#27 <- label_skipPGR2_2#28 <- label_skipPGR2_2#29 <- label_skipPGR2_2#30 <- label_skipPGR2_2#31 <- label_skipPGR2_2#32 <- label_skipPGR2_2#33 <- label_skipPGR2_2#34 <- label_skipPGR2_2#35 <- label_skipPGR2_2#36 <- label_skipPGR2_2#37 <- label_skipPGR2_2#38 <- label_skipPGR2_2#39 <- label_skipPGR2_2#40 <- label_skipPGR2_2#41 <- label_skipPGR2_2#42 <- label_skipPGR2_2#43 <- label_skipPGR2_2#44 <- label_skipPGR2_2#45 <- label_skipPGR2_2#46 <- label_skipPGR2_2#47 <- label_skipPGR2_2#48 <- label_skipPGR2_2#49 <- label_LoopBeginL#32 <- label_LoopBeginL#32 <- label_LoopBeginL#32 <- label_LoopBeginL#33 <- label_LoopBeginL#33 <- label_LoopBeginL#33 <- label_LoopBeginL#38 <- label_LoopBeginL#38 <- label_LoopBeginL#38 <- label_LoopBeginL#39 <- label_LoopBeginL#39 <- label_LoopBeginL#39 <- label_LoopBeginL#44 <- label_LoopBeginL#44 <- label_LoopBeginL#44 <- label_LoopBeginL#45 <- label_LoopBeginL#45 <- label_LoopBeginL#45 <- label_LoopBeginL#48 <- label_LoopBeginL#48 <- label_LoopBeginL#48 <- label_LoopBeginL#49 <- label_LoopBeginL#49 <- label_LoopBeginL#49 <- label_LoopBeginL#50 <- label_LoopBeginL#50 <- label_LoopBeginL#50 <- label_LoopBeginL#51 <- label_LoopBeginL#51 <- label_LoopBeginL#51 <- label_LoopBeginL#54 <- label_LoopBeginL#54 <- label_LoopBeginL#54 <- label_LoopBeginL#55 <- label_LoopBeginL#55 <- label_LoopBeginL#55 <- label_LoopBeginL#56 <- label_LoopBeginL#56 <- label_LoopBeginL#56 <- label_LoopBeginL#57 <- label_LoopBeginL#57 <- label_LoopBeginL#57 <- label_LoopBeginL#60 <- label_LoopBeginL#60 <- label_LoopBeginL#60 <- label_LoopBeginL#61 <- label_LoopBeginL#61 <- label_LoopBeginL#61 <- label_LoopBeginL#64 <- label_LoopBeginL#64 <- label_LoopBeginL#64 <- label_LoopBeginL#65 <- label_LoopBeginL#65 <- label_LoopBeginL#65 <- label_LoopBeginL#70 <- label_LoopBeginL#70 <- label_LoopBeginL#70 <- label_LoopBeginL#71 <- label_LoopBeginL#71 <- label_LoopBeginL#71 <- label_LoopBeginL#72 <- label_LoopBeginL#72 <- label_LoopBeginL#72 <- label_LoopBeginL#73 <- label_LoopBeginL#73 <- label_LoopBeginL#73 <- label_LoopBeginL#74 <- label_LoopBeginL#74 <- label_LoopBeginL#74 <- label_LoopBeginL#75 <- label_LoopBeginL#75 <- label_LoopBeginL#75 <- label_LoopBeginL#76 <- label_LoopBeginL#76 <- label_LoopBeginL#76 <- label_LoopBeginL#77 <- label_LoopBeginL#77 <- label_LoopBeginL#77 <- label_LoopBeginL#78 <- label_LoopBeginL#78 <- label_LoopBeginL#78 <- label_LoopBeginL#79 <- label_LoopBeginL#79 <- label_LoopBeginL#79 <- label_LoopBeginL#80 <- label_LoopBeginL#80 <- label_LoopBeginL#80 <- label_LoopBeginL#81 <- label_LoopBeginL#81 <- label_LoopBeginL#81 <- label_LoopBeginL#82 <- label_LoopBeginL#82 <- label_LoopBeginL#82 <- label_LoopBeginL#83 <- label_LoopBeginL#83 <- label_LoopBeginL#83
+[gir-wait] fn=temp anchor=label_LoopBeginL#24 counter=tensor wait=1 <- entry_1#0 <- label_LoopBeginL#1 <- label_LoopBeginL#1 <- label_LoopBeginL#1
+[gir-wait] fn=temp anchor=label_LoopEndL#5 counter=tensor wait=0 <- entry_1#0 <- label_LoopBeginL#1 <- label_LoopBeginL#1 <- label_LoopBeginL#1
+[GirToken] occurrences=298
+[GirToken] tensor_load_to_lds bb=entry inst#0 action=1 write operand=0 gen=0 storage=0 schedulingFrame=1 token=0
+[GirToken] tensor_load_to_lds bb=entry inst#0 action=1 write operand=1 gen=0 storage=1 schedulingFrame=1 token=1
+[GirToken] tensor_load_to_lds bb=entry_1 inst#0 action=136 write operand=0 gen=1 storage=2 schedulingFrame=1 token=2
+[GirToken] tensor_load_to_lds bb=entry_1 inst#0 action=136 write operand=1 gen=1 storage=3 schedulingFrame=1 token=3
+[GirToken] ds_load_b128 bb=label_skipPGR2_2 inst#20 action=140 read operand=0 gen=0 storage=0 schedulingFrame=1 token=0
+[GirToken] ds_load_b128 bb=label_skipPGR2_2 inst#21 action=140 read operand=0 gen=0 storage=0 schedulingFrame=1 token=0
+[GirToken] ds_load_b128 bb=label_skipPGR2_2 inst#22 action=141 read operand=1 gen=0 storage=1 schedulingFrame=1 token=1
+[GirToken] ds_load_b128 bb=label_skipPGR2_2 inst#23 action=141 read operand=1 gen=0 storage=1 schedulingFrame=1 token=1
+[GirToken] ds_load_b128 bb=label_skipPGR2_2 inst#24 action=142 read operand=0 gen=0 storage=0 schedulingFrame=1 token=0
+[GirToken] ds_load_b128 bb=label_skipPGR2_2 inst#25 action=142 read operand=0 gen=0 storage=0 schedulingFrame=1 token=0
+[GirToken] ds_load_b128 bb=label_skipPGR2_2 inst#26 action=143 read operand=0 gen=0 storage=0 schedulingFrame=1 token=0
+[GirToken] ds_load_b128 bb=label_skipPGR2_2 inst#27 action=143 read operand=0 gen=0 storage=0 schedulingFrame=1 token=0
+[GirToken] ds_load_b128 bb=label_skipPGR2_2 inst#28 action=144 read operand=0 gen=0 storage=0 schedulingFrame=1 token=0
+[GirToken] ds_load_b128 bb=label_skipPGR2_2 inst#29 action=144 read operand=0 gen=0 storage=0 schedulingFrame=1 token=0
+[GirToken] ds_load_b128 bb=label_skipPGR2_2 inst#30 action=145 read operand=1 gen=0 storage=1 schedulingFrame=1 token=1
+[GirToken] ds_load_b128 bb=label_skipPGR2_2 inst#31 action=145 read operand=1 gen=0 storage=1 schedulingFrame=1 token=1
+[GirToken] ds_load_b128 bb=label_skipPGR2_2 inst#32 action=146 read operand=1 gen=0 storage=1 schedulingFrame=1 token=1
+[GirToken] ds_load_b128 bb=label_skipPGR2_2 inst#33 action=146 read operand=1 gen=0 storage=1 schedulingFrame=1 token=1
+[GirToken] ds_load_b128 bb=label_skipPGR2_2 inst#34 action=147 read operand=1 gen=0 storage=1 schedulingFrame=1 token=1
+[GirToken] ds_load_b128 bb=label_skipPGR2_2 inst#35 action=147 read operand=1 gen=0 storage=1 schedulingFrame=1 token=1
+[GirToken] ds_load_b128 bb=label_skipPGR2_2 inst#36 action=148 read operand=0 gen=0 storage=0 schedulingFrame=1 token=0
+[GirToken] ds_load_b128 bb=label_skipPGR2_2 inst#37 action=148 read operand=0 gen=0 storage=0 schedulingFrame=1 token=0
+[GirToken] ds_load_b128 bb=label_skipPGR2_2 inst#38 action=149 read operand=1 gen=0 storage=1 schedulingFrame=1 token=1
+[GirToken] ds_load_b128 bb=label_skipPGR2_2 inst#39 action=149 read operand=1 gen=0 storage=1 schedulingFrame=1 token=1
+[GirToken] ds_load_b128 bb=label_skipPGR2_2 inst#40 action=150 read operand=0 gen=0 storage=0 schedulingFrame=1 token=0
+[GirToken] ds_load_b128 bb=label_skipPGR2_2 inst#41 action=150 read operand=0 gen=0 storage=0 schedulingFrame=1 token=0
+[GirToken] ds_load_b128 bb=label_skipPGR2_2 inst#42 action=151 read operand=0 gen=0 storage=0 schedulingFrame=1 token=0
+[GirToken] ds_load_b128 bb=label_skipPGR2_2 inst#43 action=151 read operand=0 gen=0 storage=0 schedulingFrame=1 token=0
+[GirToken] ds_load_b128 bb=label_skipPGR2_2 inst#44 action=152 read operand=0 gen=0 storage=0 schedulingFrame=1 token=0
+[GirToken] ds_load_b128 bb=label_skipPGR2_2 inst#45 action=152 read operand=0 gen=0 storage=0 schedulingFrame=1 token=0
+[GirToken] ds_load_b128 bb=label_skipPGR2_2 inst#46 action=153 read operand=1 gen=0 storage=1 schedulingFrame=1 token=1
+[GirToken] ds_load_b128 bb=label_skipPGR2_2 inst#47 action=153 read operand=1 gen=0 storage=1 schedulingFrame=1 token=1
+[GirToken] ds_load_b128 bb=label_skipPGR2_2 inst#48 action=154 read operand=1 gen=0 storage=1 schedulingFrame=1 token=1
+[GirToken] ds_load_b128 bb=label_skipPGR2_2 inst#49 action=154 read operand=1 gen=0 storage=1 schedulingFrame=1 token=1
+[GirToken] ds_load_b128 bb=label_skipPGR2_2 inst#50 action=155 read operand=1 gen=0 storage=1 schedulingFrame=1 token=1
+[GirToken] ds_load_b128 bb=label_skipPGR2_2 inst#51 action=155 read operand=1 gen=0 storage=1 schedulingFrame=1 token=1
+[GirToken] tensor_load_to_lds bb=label_LoopBeginL inst#3 action=4 write operand=0 gen=2 storage=4 schedulingFrame=1 token=4
+[GirToken] tensor_load_to_lds bb=label_LoopBeginL inst#3 action=4 write operand=1 gen=2 storage=5 schedulingFrame=1 token=5
+[GirToken] ds_load_b128 bb=label_LoopBeginL inst#36 action=19 read operand=1 gen=1 storage=3 schedulingFrame=1 token=3
+[GirToken] ds_load_b128 bb=label_LoopBeginL inst#37 action=19 read operand=1 gen=1 storage=3 schedulingFrame=1 token=3
+[GirToken] ds_load_b128 bb=label_LoopBeginL inst#42 action=24 read operand=1 gen=1 storage=3 schedulingFrame=1 token=3
+[GirToken] ds_load_b128 bb=label_LoopBeginL inst#43 action=24 read operand=1 gen=1 storage=3 schedulingFrame=1 token=3
+[GirToken] ds_load_b128 bb=label_LoopBeginL inst#48 action=29 read operand=1 gen=1 storage=3 schedulingFrame=1 token=3
+[GirToken] ds_load_b128 bb=label_LoopBeginL inst#49 action=29 read operand=1 gen=1 storage=3 schedulingFrame=1 token=3
+[GirToken] ds_load_b128 bb=label_LoopBeginL inst#52 action=32 read operand=0 gen=1 storage=2 schedulingFrame=1 token=2
+[GirToken] ds_load_b128 bb=label_LoopBeginL inst#53 action=32 read operand=0 gen=1 storage=2 schedulingFrame=1 token=2
+[GirToken] ds_load_b128 bb=label_LoopBeginL inst#54 action=33 read operand=0 gen=1 storage=2 schedulingFrame=1 token=2
+[GirToken] ds_load_b128 bb=label_LoopBeginL inst#55 action=33 read operand=0 gen=1 storage=2 schedulingFrame=1 token=2
+[GirToken] ds_load_b128 bb=label_LoopBeginL inst#58 action=36 read operand=0 gen=1 storage=2 schedulingFrame=1 token=2
+[GirToken] ds_load_b128 bb=label_LoopBeginL inst#59 action=36 read operand=0 gen=1 storage=2 schedulingFrame=1 token=2
+[GirToken] ds_load_b128 bb=label_LoopBeginL inst#60 action=37 read operand=0 gen=1 storage=2 schedulingFrame=1 token=2
+[GirToken] ds_load_b128 bb=label_LoopBeginL inst#61 action=37 read operand=0 gen=1 storage=2 schedulingFrame=1 token=2
+[GirToken] ds_load_b128 bb=label_LoopBeginL inst#64 action=40 read operand=1 gen=1 storage=3 schedulingFrame=1 token=3
+[GirToken] ds_load_b128 bb=label_LoopBeginL inst#65 action=40 read operand=1 gen=1 storage=3 schedulingFrame=1 token=3
+[GirToken] ds_load_b128 bb=label_LoopBeginL inst#68 action=43 read operand=1 gen=1 storage=3 schedulingFrame=1 token=3
+[GirToken] ds_load_b128 bb=label_LoopBeginL inst#69 action=43 read operand=1 gen=1 storage=3 schedulingFrame=1 token=3
+[GirToken] ds_load_b128 bb=label_LoopBeginL inst#74 action=48 read operand=0 gen=1 storage=2 schedulingFrame=1 token=2
+[GirToken] ds_load_b128 bb=label_LoopBeginL inst#75 action=48 read operand=0 gen=1 storage=2 schedulingFrame=1 token=2
+[GirToken] ds_load_b128 bb=label_LoopBeginL inst#76 action=49 read operand=0 gen=1 storage=2 schedulingFrame=1 token=2
+[GirToken] ds_load_b128 bb=label_LoopBeginL inst#77 action=49 read operand=0 gen=1 storage=2 schedulingFrame=1 token=2
+[GirToken] ds_load_b128 bb=label_LoopBeginL inst#78 action=50 read operand=0 gen=1 storage=2 schedulingFrame=1 token=2
+[GirToken] ds_load_b128 bb=label_LoopBeginL inst#79 action=50 read operand=0 gen=1 storage=2 schedulingFrame=1 token=2
+[GirToken] ds_load_b128 bb=label_LoopBeginL inst#80 action=51 read operand=0 gen=1 storage=2 schedulingFrame=1 token=2
+[GirToken] ds_load_b128 bb=label_LoopBeginL inst#81 action=51 read operand=0 gen=1 storage=2 schedulingFrame=1 token=2
+[GirToken] ds_load_b128 bb=label_LoopBeginL inst#82 action=52 read operand=1 gen=1 storage=3 schedulingFrame=1 token=3
+[GirToken] ds_load_b128 bb=label_LoopBeginL inst#83 action=52 read operand=1 gen=1 storage=3 schedulingFrame=1 token=3
+[GirToken] ds_load_b128 bb=label_LoopBeginL inst#84 action=53 read operand=1 gen=1 storage=3 schedulingFrame=1 token=3
+[GirToken] ds_load_b128 bb=label_LoopBeginL inst#85 action=53 read operand=1 gen=1 storage=3 schedulingFrame=1 token=3
+[GirToken] ds_load_b128 bb=label_LoopBeginL inst#86 action=54 read operand=1 gen=1 storage=3 schedulingFrame=1 token=3
+[GirToken] ds_load_b128 bb=label_LoopBeginL inst#87 action=54 read operand=1 gen=1 storage=3 schedulingFrame=1 token=3
+[GirToken] ds_load_b128 bb=label_LoopEndL inst#15 action=68 read operand=1 gen=1 storage=3 schedulingFrame=1 token=3
+[GirToken] ds_load_b128 bb=label_LoopEndL inst#16 action=68 read operand=1 gen=1 storage=3 schedulingFrame=1 token=3
+[GirToken] ds_load_b128 bb=label_LoopEndL inst#21 action=73 read operand=1 gen=1 storage=3 schedulingFrame=1 token=3
+[GirToken] ds_load_b128 bb=label_LoopEndL inst#22 action=73 read operand=1 gen=1 storage=3 schedulingFrame=1 token=3
+[GirToken] ds_load_b128 bb=label_LoopEndL inst#27 action=78 read operand=1 gen=1 storage=3 schedulingFrame=1 token=3
+[GirToken] ds_load_b128 bb=label_LoopEndL inst#28 action=78 read operand=1 gen=1 storage=3 schedulingFrame=1 token=3
+[GirToken] ds_load_b128 bb=label_LoopEndL inst#31 action=81 read operand=0 gen=1 storage=2 schedulingFrame=1 token=2
+[GirToken] ds_load_b128 bb=label_LoopEndL inst#32 action=81 read operand=0 gen=1 storage=2 schedulingFrame=1 token=2
+[GirToken] ds_load_b128 bb=label_LoopEndL inst#33 action=82 read operand=0 gen=1 storage=2 schedulingFrame=1 token=2
+[GirToken] ds_load_b128 bb=label_LoopEndL inst#34 action=82 read operand=0 gen=1 storage=2 schedulingFrame=1 token=2
+[GirToken] ds_load_b128 bb=label_LoopEndL inst#37 action=85 read operand=0 gen=1 storage=2 schedulingFrame=1 token=2
+[GirToken] ds_load_b128 bb=label_LoopEndL inst#38 action=85 read operand=0 gen=1 storage=2 schedulingFrame=1 token=2
+[GirToken] ds_load_b128 bb=label_LoopEndL inst#39 action=86 read operand=0 gen=1 storage=2 schedulingFrame=1 token=2
+[GirToken] ds_load_b128 bb=label_LoopEndL inst#40 action=86 read operand=0 gen=1 storage=2 schedulingFrame=1 token=2
+[GirToken] ds_load_b128 bb=label_LoopEndL inst#43 action=89 read operand=1 gen=1 storage=3 schedulingFrame=1 token=3
+[GirToken] ds_load_b128 bb=label_LoopEndL inst#44 action=89 read operand=1 gen=1 storage=3 schedulingFrame=1 token=3
+[GirToken] ds_load_b128 bb=label_LoopEndL inst#47 action=92 read operand=1 gen=1 storage=3 schedulingFrame=1 token=3
+[GirToken] ds_load_b128 bb=label_LoopEndL inst#48 action=92 read operand=1 gen=1 storage=3 schedulingFrame=1 token=3
+[GirToken] ds_load_b128 bb=label_LoopEndL inst#53 action=97 read operand=1 gen=1 storage=3 schedulingFrame=1 token=3
+[GirToken] ds_load_b128 bb=label_LoopEndL inst#54 action=97 read operand=1 gen=1 storage=3 schedulingFrame=1 token=3
+[GirToken] ds_load_b128 bb=label_LoopEndL inst#55 action=98 read operand=1 gen=1 storage=3 schedulingFrame=1 token=3
+[GirToken] ds_load_b128 bb=label_LoopEndL inst#56 action=98 read operand=1 gen=1 storage=3 schedulingFrame=1 token=3
+[GirToken] ds_load_b128 bb=label_LoopEndL inst#57 action=99 read operand=0 gen=1 storage=2 schedulingFrame=1 token=2
+[GirToken] ds_load_b128 bb=label_LoopEndL inst#58 action=99 read operand=0 gen=1 storage=2 schedulingFrame=1 token=2
+[GirToken] ds_load_b128 bb=label_LoopEndL inst#59 action=100 read operand=0 gen=1 storage=2 schedulingFrame=1 token=2
+[GirToken] ds_load_b128 bb=label_LoopEndL inst#60 action=100 read operand=0 gen=1 storage=2 schedulingFrame=1 token=2
+[GirToken] ds_load_b128 bb=label_LoopEndL inst#61 action=101 read operand=0 gen=1 storage=2 schedulingFrame=1 token=2
+[GirToken] ds_load_b128 bb=label_LoopEndL inst#62 action=101 read operand=0 gen=1 storage=2 schedulingFrame=1 token=2
+[GirToken] ds_load_b128 bb=label_LoopEndL inst#63 action=102 read operand=0 gen=1 storage=2 schedulingFrame=1 token=2
+[GirToken] ds_load_b128 bb=label_LoopEndL inst#64 action=102 read operand=0 gen=1 storage=2 schedulingFrame=1 token=2
+[GirToken] ds_load_b128 bb=label_LoopEndL inst#65 action=103 read operand=1 gen=1 storage=3 schedulingFrame=1 token=3
+[GirToken] ds_load_b128 bb=label_LoopEndL inst#66 action=103 read operand=1 gen=1 storage=3 schedulingFrame=1 token=3
+
+[GirCover] s_barrier_wait at label_LoopBeginL #27  (4 frames)
+  -> gen0=0 gen1=0 gen2=2 gen3=2   [scheduled]
+       RAW LDS2  tensor_load_to_lds entry_1#0 -> ds_load_b128 label_LoopBeginL#48  (2 nodes on)
+       RAW LDS3  tensor_load_to_lds entry_1#0 -> ds_load_b128 label_LoopBeginL#32  (2 nodes on)
+       RAW LDS4  tensor_load_to_lds label_LoopBeginL#1 -> ds_load_b128 label_LoopEndL#29  (1 nodes on)
+       RAW LDS5  tensor_load_to_lds label_LoopBeginL#1 -> ds_load_b128 label_LoopEndL#13  (1 nodes on)
+     gen0=1 gen1=1 gen2=2 gen3=2
+       RAW LDS0  tensor_load_to_lds label_LoopBeginL#1 -> ds_load_b128 label_LoopEndL#29  (1 nodes on)
+       RAW LDS1  tensor_load_to_lds label_LoopBeginL#1 -> ds_load_b128 label_LoopEndL#13  (1 nodes on)
+       RAW LDS4  tensor_load_to_lds label_LoopBeginL#1 -> ds_load_b128 label_LoopBeginL#48  (1 nodes on)
+       RAW LDS5  tensor_load_to_lds label_LoopBeginL#1 -> ds_load_b128 label_LoopBeginL#32  (1 nodes on)
+     gen0=2 gen1=2 gen2=2 gen3=2
+       RAW LDS0  tensor_load_to_lds label_LoopBeginL#1 -> ds_load_b128 label_LoopBeginL#48  (1 nodes on)
+       RAW LDS1  tensor_load_to_lds label_LoopBeginL#1 -> ds_load_b128 label_LoopBeginL#32  (1 nodes on)
+       RAW LDS2  tensor_load_to_lds label_LoopBeginL#1 -> ds_load_b128 label_LoopEndL#29  (1 nodes on)
+       RAW LDS3  tensor_load_to_lds label_LoopBeginL#1 -> ds_load_b128 label_LoopEndL#13  (1 nodes on)
+     gen0=2 gen1=2 gen2=2 gen3=3
+       RAW LDS2  tensor_load_to_lds entry_1#0 -> ds_load_b128 label_LoopEndL#29  (2 nodes on)
+       RAW LDS3  tensor_load_to_lds entry_1#0 -> ds_load_b128 label_LoopEndL#13  (2 nodes on)
+
+[GirCover] s_barrier_wait at label_LoopEndL #6  (2 frames)
+     gen0=0 gen1=0 gen2=2 gen3=2
+       RAW LDS2  tensor_load_to_lds entry_1#0 -> ds_load_b128 label_LoopBeginL#48  (2 nodes on)
+       RAW LDS3  tensor_load_to_lds entry_1#0 -> ds_load_b128 label_LoopBeginL#32  (2 nodes on)
+  -> gen0=2 gen1=2 gen2=2 gen3=3   [scheduled]
+       RAW LDS2  tensor_load_to_lds entry_1#0 -> ds_load_b128 label_LoopEndL#29  (2 nodes on)
+       RAW LDS3  tensor_load_to_lds entry_1#0 -> ds_load_b128 label_LoopEndL#13  (2 nodes on)
+
+[GirCover] s_barrier_wait at label_skipPGR2_2 #19  (2 frames)
+  -> gen0=0 gen1=0 gen2=1 gen3=0   [scheduled]
+       RAW LDS0  tensor_load_to_lds entry#0 -> ds_load_b128 label_skipPGR2_2#18  (2 nodes on)
+       RAW LDS1  tensor_load_to_lds entry#0 -> ds_load_b128 label_skipPGR2_2#20  (2 nodes on)
+     gen0=0 gen1=0 gen2=2 gen3=0
+       RAW LDS0  tensor_load_to_lds entry#0 -> ds_load_b128 label_skipPGR2_2#18  (2 nodes on)
+       RAW LDS1  tensor_load_to_lds entry#0 -> ds_load_b128 label_skipPGR2_2#20  (2 nodes on)
+
+[GirCover] s_barrier_wait at label_LoopBeginL #2  (3 frames)
+  -> gen0=0 gen1=0 gen2=2 gen3=2   [scheduled]
+       WAR LDS4  ds_load_b128 label_LoopBeginL#48 -> tensor_load_to_lds label_LoopBeginL#1  (2 nodes on)
+       WAR LDS5  ds_load_b128 label_LoopBeginL#32 -> tensor_load_to_lds label_LoopBeginL#1  (2 nodes on)
+     gen0=1 gen1=1 gen2=2 gen3=2
+       WAR LDS0  ds_load_b128 label_skipPGR2_2#18 -> tensor_load_to_lds label_LoopBeginL#1  (2 nodes on)
+       WAR LDS1  ds_load_b128 label_skipPGR2_2#20 -> tensor_load_to_lds label_LoopBeginL#1  (2 nodes on)
+     gen0=2 gen1=2 gen2=2 gen3=2
+       WAR LDS2  ds_load_b128 label_LoopBeginL#48 -> tensor_load_to_lds label_LoopBeginL#1  (2 nodes on)
+       WAR LDS3  ds_load_b128 label_LoopBeginL#32 -> tensor_load_to_lds label_LoopBeginL#1  (2 nodes on)
+[BuildImplicitDep] LDS writer (tensor_load) tokens=[0 1 ] -> dest
+[BuildImplicitDep] LDS writer (tensor_load) tokens=[2 3 ] -> dest
+[BuildImplicitDep] barrier BB label="label_skipPGR2_2" tokens=[0 1 ]
+[BuildImplicitDep] barrier BB label="label_skipPGR2_2" tokens=[0 1 ]
+[BuildImplicitDep] LDS reader (ds_read) tokens=[0 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[0 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[1 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[1 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[0 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[0 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[0 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[0 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[0 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[0 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[1 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[1 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[1 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[1 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[1 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[1 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[0 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[0 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[1 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[1 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[0 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[0 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[0 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[0 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[0 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[0 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[1 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[1 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[1 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[1 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[1 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[1 ] -> src
+[BuildImplicitDep] barrier BB label="label_LoopBeginL" tokens=[4 5 ]
+[BuildImplicitDep] barrier BB label="label_LoopBeginL" tokens=[4 5 ]
+[BuildImplicitDep] LDS writer (tensor_load) tokens=[4 5 ] -> dest
+[BuildImplicitDep] barrier BB label="label_LoopBeginL" tokens=[2 3 4 5 ]
+[BuildImplicitDep] barrier BB label="label_LoopBeginL" tokens=[2 3 4 5 ]
+[BuildImplicitDep] LDS reader (ds_read) tokens=[3 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[3 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[3 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[3 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[3 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[3 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[2 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[2 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[2 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[2 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[2 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[2 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[2 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[2 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[3 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[3 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[3 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[3 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[2 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[2 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[2 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[2 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[2 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[2 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[2 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[2 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[3 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[3 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[3 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[3 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[3 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[3 ] -> src
+[BuildImplicitDep] barrier BB label="label_LoopEndL" tokens=[2 3 ]
+[BuildImplicitDep] barrier BB label="label_LoopEndL" tokens=[2 3 ]
+[BuildImplicitDep] LDS reader (ds_read) tokens=[3 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[3 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[3 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[3 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[3 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[3 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[2 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[2 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[2 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[2 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[2 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[2 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[2 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[2 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[3 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[3 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[3 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[3 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[3 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[3 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[3 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[3 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[2 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[2 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[2 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[2 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[2 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[2 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[2 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[2 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[3 ] -> src
+[BuildImplicitDep] LDS reader (ds_read) tokens=[3 ] -> src
+[gir-haz] fn=temp counter=tensor kind=0 crossAgent=1 gap=2 prod=entry#0/act0 cons=label_skipPGR2_2#13/act140 anchor=label_skipPGR2_2#6 anchorGap=2
+[gir-haz] fn=temp counter=tensor kind=0 crossAgent=1 gap=2 prod=entry#0/act0 cons=label_skipPGR2_2#13/act140 anchor=label_skipPGR2_2#6 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#54/act31 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#55/act31 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#56/act32 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#57/act32 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#58/act35 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#59/act35 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#60/act36 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#61/act36 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#71/act47 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#72/act47 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#79/act48 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#80/act48 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#82/act49 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#83/act49 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#85/act50 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#86/act50 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#52/act18 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#53/act18 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#62/act23 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#63/act23 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#64/act28 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#65/act28 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#66/act39 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#67/act39 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#69/act42 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#70/act42 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#73/act51 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#74/act51 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#75/act52 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#76/act52 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#87/act53 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#88/act53 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=tensor kind=0 crossAgent=1 gap=2 prod=entry_1#0/act135 cons=label_LoopBeginL#52/act18 anchor=label_LoopBeginL#49 anchorGap=2
+[gir-haz] fn=temp counter=tensor kind=0 crossAgent=1 gap=1 prod=label_LoopBeginL#48/act3 cons=label_LoopBeginL#52/act18 anchor=label_LoopBeginL#49 anchorGap=1
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#18/act139 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#20/act139 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#22/act141 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#24/act141 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#26/act142 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#27/act142 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#28/act143 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#29/act143 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#41/act147 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#42/act147 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#43/act149 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#44/act149 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#45/act150 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#46/act150 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#47/act151 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#48/act151 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#54/act31 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#55/act31 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#56/act32 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#57/act32 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#58/act35 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#59/act35 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#60/act36 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#61/act36 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#71/act47 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#72/act47 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#79/act48 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#80/act48 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#82/act49 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#83/act49 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#85/act50 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#86/act50 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#13/act140 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#16/act140 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#30/act144 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#31/act144 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#32/act145 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#33/act145 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#34/act146 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#35/act146 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#37/act148 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#39/act148 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#49/act152 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#50/act152 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#51/act153 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#52/act153 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#53/act154 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_skipPGR2_2#54/act154 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#52/act18 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#53/act18 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#62/act23 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#63/act23 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#64/act28 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#65/act28 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#66/act39 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#67/act39 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#69/act42 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#70/act42 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#73/act51 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#74/act51 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#75/act52 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#76/act52 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#87/act53 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#88/act53 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=tensor kind=0 crossAgent=1 gap=1 prod=label_LoopBeginL#48/act3 cons=label_LoopBeginL#52/act18 anchor=label_LoopBeginL#49 anchorGap=1
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#54/act31 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#55/act31 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#56/act32 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#57/act32 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#58/act35 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#59/act35 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#60/act36 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#61/act36 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#71/act47 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#72/act47 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#79/act48 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#80/act48 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#82/act49 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#83/act49 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#85/act50 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#86/act50 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#52/act18 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#53/act18 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#62/act23 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#63/act23 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#64/act28 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#65/act28 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#66/act39 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#67/act39 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#69/act42 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#70/act42 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#73/act51 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#74/act51 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#75/act52 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#76/act52 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#87/act53 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=ds kind=1 crossAgent=1 gap=2 prod=label_LoopBeginL#88/act53 cons=label_LoopBeginL#48/act3 anchor=label_LoopBeginL#46 anchorGap=2
+[gir-haz] fn=temp counter=tensor kind=0 crossAgent=1 gap=1 prod=label_LoopBeginL#48/act3 cons=label_LoopBeginL#52/act18 anchor=label_LoopBeginL#49 anchorGap=1
+[gir-haz] fn=temp counter=tensor kind=0 crossAgent=1 gap=1 prod=label_LoopBeginL#48/act3 cons=label_LoopEndL#16/act67 anchor=label_LoopEndL#13 anchorGap=1
+[gir-haz] fn=temp counter=tensor kind=0 crossAgent=1 gap=1 prod=label_LoopBeginL#48/act3 cons=label_LoopEndL#16/act67 anchor=label_LoopEndL#13 anchorGap=1
+[gir-haz] fn=temp counter=tensor kind=0 crossAgent=1 gap=1 prod=label_LoopBeginL#48/act3 cons=label_LoopEndL#16/act67 anchor=label_LoopEndL#13 anchorGap=1
+[gir-haz] fn=temp counter=tensor kind=0 crossAgent=1 gap=2 prod=entry_1#0/act135 cons=label_LoopEndL#16/act67 anchor=label_LoopEndL#13 anchorGap=2
+[gir-wait] fn=temp anchor=label_LoopBeginL#49 counter=tensor wait=1 <- entry_1#0 <- label_LoopBeginL#48 <- label_LoopBeginL#48 <- label_LoopBeginL#48
+[gir-wait] fn=temp anchor=label_LoopEndL#13 counter=tensor wait=0 <- entry_1#0 <- label_LoopBeginL#48 <- label_LoopBeginL#48 <- label_LoopBeginL#48
+[gir-wait] fn=temp anchor=label_skipPGR2_2#6 counter=tensor wait=1 <- entry#0
+[|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||] 100% (1.7 secs elapsed)
+[|||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||] 100% (0.1 secs elapsed)
+# Actual Solutions: 2 / 2 after KernelWriter
+
+# Build-only mode: skipping benchmark.
+# Build-only mode: skipping result collection.
+
+# Build-only mode: skipping LibraryLogic and LibraryClient.
+Saved artifacts to ./asm/tdm3-loopmodel-frame-debug

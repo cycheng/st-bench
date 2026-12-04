@@ -653,7 +653,7 @@ st.func @temp() {
     s69 = "st.s_mov_b32"(0) { issueCycles = 1, latencyCycles = 2 }
     SCC0 = "st.s_cmp_eq_u32"(s13, 0) { issueCycles = 1, latencyCycles = 2 }
     "st.s_cbranch_scc1"(label_ShadowInitStart, SCC0) { issueCycles = 1, latencyCycles = 1, mod.label = { label = "label_ShadowInitStart", alignment = 1 } }
-    "st.tensor_load_to_lds"(s[28:31], s[56:63]) { issueCycles = 1, latencyCycles = 1, mod.memtoken = { tokens = [0] } }
+    "st.tensor_load_to_lds"(s[28:31], s[56:63]) { issueCycles = 1, latencyCycles = 1, mod.gir_action = { action = 1, anchor = 1, kind = tensor, access0_write = 1, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_cross = 1, access1_write = 1, access1_operand = 1, access1_ring = 3, access1_gen = 0, access1_cross = 1 } }
     s16, SCC0 = "st.s_add_u32"(s13, 1) { issueCycles = 1, latencyCycles = 2 }
     SCC0 = "st.s_cmp_eq_u32"(s26, s16) { issueCycles = 1, latencyCycles = 2 }
     s16 = "st.s_cselect_b32"(s64, s25, SCC0) { issueCycles = 1, latencyCycles = 2 }
@@ -929,43 +929,39 @@ st.func @temp() {
     s5 = "st.s_cmov_b32"(-67584, s5, SCC0) { issueCycles = 1, latencyCycles = 2 }
     s29, SCC0 = "st.s_add_i32"(s29, s5) { issueCycles = 1, latencyCycles = 2 }
     SCC0 = "st.s_cmp_eq_u32"(s13, 0x1) { issueCycles = 1, latencyCycles = 2 }
-    "st.s_cbranch_scc1"(label_skipPGR2_1, SCC0) { issueCycles = 1, latencyCycles = 1, mod.label = { label = "label_skipPGR2_1", alignment = 1 } }
-    "st.tensor_load_to_lds"(s[28:31], s[56:63]) { issueCycles = 1, latencyCycles = 1, mod.memtoken = { tokens = [1] } }
+    "st.s_cbranch_scc1"(label_skipPGR2_1, SCC0) { issueCycles = 1, latencyCycles = 1, mod.label = { label = "label_skipPGR2_1", alignment = 1 }, mod.gir_action = { action = 2, anchor = 2, kind = other } }
+    "st.tensor_load_to_lds"(s[28:31], s[56:63]) { issueCycles = 1, latencyCycles = 1, mod.gir_action = { action = 3, anchor = 3, kind = tensor, access0_write = 1, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_gdelta = 1, access0_cross = 1, access1_write = 1, access1_operand = 1, access1_ring = 3, access1_gen = 0, access1_gdelta = 1, access1_cross = 1 } }
     "st.s_branch"(label_skipPGR2_2) { issueCycles = 1, latencyCycles = 1, mod.label = { label = "label_skipPGR2_2", alignment = 1 } }
     s68 = "st.s_mov_b32"(0) { issueCycles = 1, latencyCycles = 2 }
     SCC0 = "st.s_cmp_eq_u32"(s13, 0x1) { issueCycles = 1, latencyCycles = 2 }
-    "st.s_cbranch_scc0"(label_AfterSingleLoopPGRSync_2, SCC0) { issueCycles = 1, latencyCycles = 1, mod.label = { label = "label_AfterSingleLoopPGRSync_2", alignment = 1 } }
+    "st.s_cbranch_scc0"(label_AfterSingleLoopPGRSync_2, SCC0) { issueCycles = 1, latencyCycles = 1, mod.label = { label = "label_AfterSingleLoopPGRSync_2", alignment = 1 }, mod.gir_action = { action = 4, anchor = 4, kind = other } }
     "st.s_wait_loadcnt"(0) { issueCycles = 1, latencyCycles = 1, mod.swaitcnt = { vlcnt = 0, vscnt = -1, dlcnt = -1, dscnt = -1, kmcnt = -1 } }
     "st.s_wait_tensorcnt"(0) { issueCycles = 1, latencyCycles = 1 }
-    "st.s_barrier_signal"(-1) { issueCycles = 1, latencyCycles = 11 }
-    "st.s_barrier_wait"(-1) { issueCycles = 1, latencyCycles = 1 }
-    "st.s_branch"(label_toPGR1) { issueCycles = 1, latencyCycles = 1, mod.label = { label = "label_toPGR1", alignment = 1 } }
+    "st.s_branch"(label_toPGR1) { issueCycles = 1, latencyCycles = 1, mod.label = { label = "label_toPGR1", alignment = 1 }, mod.gir_action = { action = 5, anchor = 5, kind = other } }
     SCC0 = "st.s_cmp_le_u32"(s13, 0x2) { issueCycles = 1, latencyCycles = 2 }
-    "st.s_cbranch_scc1"(label_LoopEndL, SCC0) { issueCycles = 1, latencyCycles = 1, mod.label = { label = "label_LoopEndL", alignment = 1 } }
-    "st.s_barrier_signal"(-1) { issueCycles = 1, latencyCycles = 11, mod.memtoken = { tokens = [0] } }
-    "st.s_barrier_wait"(-1) { issueCycles = 1, latencyCycles = 1, mod.memtoken = { tokens = [0] } }
+    "st.s_cbranch_scc1"(label_LoopEndL, SCC0) { issueCycles = 1, latencyCycles = 1, mod.label = { label = "label_LoopEndL", alignment = 1 }, mod.gir_action = { action = 6, anchor = 6, kind = other } }
     "st.s_wait_loadcnt"(0) { issueCycles = 1, latencyCycles = 1, mod.swaitcnt = { vlcnt = 0, vscnt = -1, dlcnt = -1, dscnt = -1, kmcnt = -1 } }
     "st.s_wait_tensorcnt"(0) { issueCycles = 1, latencyCycles = 1 }
     "st.s_wait_loadcnt"(0) { issueCycles = 1, latencyCycles = 1, mod.swaitcnt = { vlcnt = 0, vscnt = -1, dlcnt = -1, dscnt = -1, kmcnt = -1 } }
     "st.s_wait_tensorcnt"(0) { issueCycles = 1, latencyCycles = 1 }
     "st.s_wait_loadcnt"(0) { issueCycles = 1, latencyCycles = 1, mod.swaitcnt = { vlcnt = 0, vscnt = -1, dlcnt = -1, dscnt = -1, kmcnt = -1 } }
     "st.s_wait_tensorcnt"(0) { issueCycles = 1, latencyCycles = 1 }
-    v[134:137] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 0, gds = false }, mod.memtoken = { tokens = [0] } }
-    v[138:141] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 32, gds = false }, mod.memtoken = { tokens = [0] } }
-    v[142:145] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 128, gds = false }, mod.memtoken = { tokens = [0] } }
-    v[146:149] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 160, gds = false }, mod.memtoken = { tokens = [0] } }
-    v[150:153] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 256, gds = false }, mod.memtoken = { tokens = [0] } }
-    v[154:157] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 288, gds = false }, mod.memtoken = { tokens = [0] } }
-    v[158:161] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 384, gds = false }, mod.memtoken = { tokens = [0] } }
-    v[162:165] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 416, gds = false }, mod.memtoken = { tokens = [0] } }
-    v[168:171] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 0, gds = false }, mod.memtoken = { tokens = [0] } }
-    v[172:175] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 32, gds = false }, mod.memtoken = { tokens = [0] } }
-    v[176:179] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 128, gds = false }, mod.memtoken = { tokens = [0] } }
-    v[180:183] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 160, gds = false }, mod.memtoken = { tokens = [0] } }
-    v[184:187] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 256, gds = false }, mod.memtoken = { tokens = [0] } }
-    v[188:191] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 288, gds = false }, mod.memtoken = { tokens = [0] } }
-    v[192:195] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 384, gds = false }, mod.memtoken = { tokens = [0] } }
-    v[196:199] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 416, gds = false }, mod.memtoken = { tokens = [0] } }
+    v[134:137] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 0, gds = false }, mod.gir_action = { action = 7, anchor = 7, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_cross = 1 } }
+    v[138:141] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 32, gds = false }, mod.gir_action = { action = 8, anchor = 8, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_cross = 1 } }
+    v[142:145] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 128, gds = false }, mod.gir_action = { action = 9, anchor = 9, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_cross = 1 } }
+    v[146:149] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 160, gds = false }, mod.gir_action = { action = 10, anchor = 10, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_cross = 1 } }
+    v[150:153] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 256, gds = false }, mod.gir_action = { action = 11, anchor = 11, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_cross = 1 } }
+    v[154:157] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 288, gds = false }, mod.gir_action = { action = 12, anchor = 12, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_cross = 1 } }
+    v[158:161] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 384, gds = false }, mod.gir_action = { action = 13, anchor = 13, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_cross = 1 } }
+    v[162:165] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 416, gds = false }, mod.gir_action = { action = 14, anchor = 14, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_cross = 1 } }
+    v[168:171] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 0, gds = false }, mod.gir_action = { action = 15, anchor = 15, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_cross = 1 } }
+    v[172:175] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 32, gds = false }, mod.gir_action = { action = 16, anchor = 16, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_cross = 1 } }
+    v[176:179] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 128, gds = false }, mod.gir_action = { action = 17, anchor = 17, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_cross = 1 } }
+    v[180:183] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 160, gds = false }, mod.gir_action = { action = 18, anchor = 18, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_cross = 1 } }
+    v[184:187] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 256, gds = false }, mod.gir_action = { action = 19, anchor = 19, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_cross = 1 } }
+    v[188:191] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 288, gds = false }, mod.gir_action = { action = 20, anchor = 20, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_cross = 1 } }
+    v[192:195] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 384, gds = false }, mod.gir_action = { action = 21, anchor = 21, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_cross = 1 } }
+    v[196:199] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 416, gds = false }, mod.gir_action = { action = 22, anchor = 22, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_cross = 1 } }
     "st.s_wait_dscnt"(0) { issueCycles = 1, latencyCycles = 1, mod.swaitcnt = { vlcnt = -1, vscnt = -1, dlcnt = -1, dscnt = 0, kmcnt = -1 } }
     s69, SCC0 = "st.s_add_u32"(LdsOneBlockSize, s69) { issueCycles = 1, latencyCycles = 2 }
     SCC0 = "st.s_cmp_eq_u32"(s69, LdsBlockEndSize) { issueCycles = 1, latencyCycles = 2 }
@@ -982,9 +978,7 @@ st.func @temp() {
     s[30:31] = "st.s_add_u64"(s[30:31], s[48:49]) { issueCycles = 1, latencyCycles = 2 }
     s57, SCC0 = "st.s_sub_u32"(s57, s70) { issueCycles = 1, latencyCycles = 2 }
     s58, SCC0 = "st.s_subb_u32"(s58, s71, SCC0) { issueCycles = 1, latencyCycles = 2 }
-    "st.s_barrier_signal"(-1) { issueCycles = 1, latencyCycles = 11, mod.memtoken = { tokens = [2] } }
-    "st.s_barrier_wait"(-1) { issueCycles = 1, latencyCycles = 1, mod.memtoken = { tokens = [2] } }
-    "st.tensor_load_to_lds"(s[28:31], s[56:63]) { issueCycles = 1, latencyCycles = 1, mod.memtoken = { tokens = [2] } }
+    "st.tensor_load_to_lds"(s[28:31], s[56:63]) { issueCycles = 1, latencyCycles = 1, mod.gir_action = { action = 23, anchor = 23, kind = tensor, access0_write = 1, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1, access1_write = 1, access1_operand = 1, access1_ring = 3, access1_gen = 0, access1_gdelta = 2, access1_cross = 1 } }
     v[0:7] = "st.v_wmma_f32_16x16x32_bf16"(v[134:141], v[168:175], v[0:7]) { issueCycles = 1, latencyCycles = 8, mod.mfma = { reuseA = false, reuseB = false } }
     v[8:15] = "st.v_wmma_f32_16x16x32_bf16"(v[142:149], v[168:175], v[8:15]) { issueCycles = 1, latencyCycles = 8, mod.mfma = { reuseA = false, reuseB = false } }
     v[16:23] = "st.v_wmma_f32_16x16x32_bf16"(v[150:157], v[168:175], v[16:23]) { issueCycles = 1, latencyCycles = 8, mod.mfma = { reuseA = false, reuseB = false } }
@@ -1001,22 +995,22 @@ st.func @temp() {
     v[104:111] = "st.v_wmma_f32_16x16x32_bf16"(v[142:149], v[192:199], v[104:111]) { issueCycles = 1, latencyCycles = 8, mod.mfma = { reuseA = false, reuseB = false } }
     v[112:119] = "st.v_wmma_f32_16x16x32_bf16"(v[150:157], v[192:199], v[112:119]) { issueCycles = 1, latencyCycles = 8, mod.mfma = { reuseA = false, reuseB = false } }
     v[120:127] = "st.v_wmma_f32_16x16x32_bf16"(v[158:165], v[192:199], v[120:127]) { issueCycles = 1, latencyCycles = 8, mod.mfma = { reuseA = false, reuseB = false } }
-    v[134:137] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 64, gds = false }, mod.memtoken = { tokens = [0] } }
-    v[138:141] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 96, gds = false }, mod.memtoken = { tokens = [0] } }
-    v[142:145] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 192, gds = false }, mod.memtoken = { tokens = [0] } }
-    v[146:149] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 224, gds = false }, mod.memtoken = { tokens = [0] } }
-    v[150:153] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 320, gds = false }, mod.memtoken = { tokens = [0] } }
-    v[154:157] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 352, gds = false }, mod.memtoken = { tokens = [0] } }
-    v[158:161] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 448, gds = false }, mod.memtoken = { tokens = [0] } }
-    v[162:165] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 480, gds = false }, mod.memtoken = { tokens = [0] } }
-    v[168:171] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 64, gds = false }, mod.memtoken = { tokens = [0] } }
-    v[172:175] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 96, gds = false }, mod.memtoken = { tokens = [0] } }
-    v[176:179] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 192, gds = false }, mod.memtoken = { tokens = [0] } }
-    v[180:183] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 224, gds = false }, mod.memtoken = { tokens = [0] } }
-    v[184:187] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 320, gds = false }, mod.memtoken = { tokens = [0] } }
-    v[188:191] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 352, gds = false }, mod.memtoken = { tokens = [0] } }
-    v[192:195] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 448, gds = false }, mod.memtoken = { tokens = [0] } }
-    v[196:199] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 480, gds = false }, mod.memtoken = { tokens = [0] } }
+    v[134:137] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 64, gds = false }, mod.gir_action = { action = 24, anchor = 24, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_cross = 1 } }
+    v[138:141] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 96, gds = false }, mod.gir_action = { action = 25, anchor = 25, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_cross = 1 } }
+    v[142:145] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 192, gds = false }, mod.gir_action = { action = 26, anchor = 26, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_cross = 1 } }
+    v[146:149] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 224, gds = false }, mod.gir_action = { action = 27, anchor = 27, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_cross = 1 } }
+    v[150:153] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 320, gds = false }, mod.gir_action = { action = 28, anchor = 28, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_cross = 1 } }
+    v[154:157] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 352, gds = false }, mod.gir_action = { action = 29, anchor = 29, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_cross = 1 } }
+    v[158:161] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 448, gds = false }, mod.gir_action = { action = 30, anchor = 30, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_cross = 1 } }
+    v[162:165] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 480, gds = false }, mod.gir_action = { action = 31, anchor = 31, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_cross = 1 } }
+    v[168:171] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 64, gds = false }, mod.gir_action = { action = 32, anchor = 32, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_cross = 1 } }
+    v[172:175] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 96, gds = false }, mod.gir_action = { action = 33, anchor = 33, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_cross = 1 } }
+    v[176:179] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 192, gds = false }, mod.gir_action = { action = 34, anchor = 34, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_cross = 1 } }
+    v[180:183] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 224, gds = false }, mod.gir_action = { action = 35, anchor = 35, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_cross = 1 } }
+    v[184:187] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 320, gds = false }, mod.gir_action = { action = 36, anchor = 36, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_cross = 1 } }
+    v[188:191] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 352, gds = false }, mod.gir_action = { action = 37, anchor = 37, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_cross = 1 } }
+    v[192:195] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 448, gds = false }, mod.gir_action = { action = 38, anchor = 38, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_cross = 1 } }
+    v[196:199] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 480, gds = false }, mod.gir_action = { action = 39, anchor = 39, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_cross = 1 } }
     s68, SCC0 = "st.s_add_u32"(LdsOneBlockSize, s68) { issueCycles = 1, latencyCycles = 2 }
     SCC0 = "st.s_cmp_eq_u32"(s68, LdsBlockEndSize) { issueCycles = 1, latencyCycles = 2 }
     s68 = "st.s_cmov_b32"(0, s68, SCC0) { issueCycles = 1, latencyCycles = 2 }
@@ -1041,29 +1035,27 @@ st.func @temp() {
     v[120:127] = "st.v_wmma_f32_16x16x32_bf16"(v[158:165], v[192:199], v[120:127]) { issueCycles = 1, latencyCycles = 8, mod.mfma = { reuseA = false, reuseB = false } }
     s13, SCC0 = "st.s_sub_u32"(s13, 1) { issueCycles = 1, latencyCycles = 2 }
     SCC0 = "st.s_cmp_eq_i32"(s13, 0x2) { issueCycles = 1, latencyCycles = 2 }
-    "st.s_cbranch_scc0"(label_LoopBeginL, SCC0) { issueCycles = 1, latencyCycles = 1, mod.label = { label = "label_LoopBeginL", alignment = 1 } }
+    "st.s_cbranch_scc0"(label_LoopBeginL, SCC0) { issueCycles = 1, latencyCycles = 1, mod.label = { label = "label_LoopBeginL", alignment = 1 }, mod.gir_action = { action = 40, anchor = 40, kind = other } }
     "st.s_wait_loadcnt"(0) { issueCycles = 1, latencyCycles = 1, mod.swaitcnt = { vlcnt = 0, vscnt = -1, dlcnt = -1, dscnt = -1, kmcnt = -1 } }
     "st.s_wait_tensorcnt"(0) { issueCycles = 1, latencyCycles = 1 }
     "st.s_wait_loadcnt"(0) { issueCycles = 1, latencyCycles = 1, mod.swaitcnt = { vlcnt = 0, vscnt = -1, dlcnt = -1, dscnt = -1, kmcnt = -1 } }
     "st.s_wait_tensorcnt"(0) { issueCycles = 1, latencyCycles = 1 }
-    "st.s_barrier_signal"(-1) { issueCycles = 1, latencyCycles = 11, mod.memtoken = { tokens = [1] } }
-    "st.s_barrier_wait"(-1) { issueCycles = 1, latencyCycles = 1, mod.memtoken = { tokens = [1] } }
-    v[134:137] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 0, gds = false }, mod.memtoken = { tokens = [1] } }
-    v[138:141] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 32, gds = false }, mod.memtoken = { tokens = [1] } }
-    v[142:145] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 128, gds = false }, mod.memtoken = { tokens = [1] } }
-    v[146:149] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 160, gds = false }, mod.memtoken = { tokens = [1] } }
-    v[150:153] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 256, gds = false }, mod.memtoken = { tokens = [1] } }
-    v[154:157] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 288, gds = false }, mod.memtoken = { tokens = [1] } }
-    v[158:161] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 384, gds = false }, mod.memtoken = { tokens = [1] } }
-    v[162:165] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 416, gds = false }, mod.memtoken = { tokens = [1] } }
-    v[168:171] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 0, gds = false }, mod.memtoken = { tokens = [1] } }
-    v[172:175] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 32, gds = false }, mod.memtoken = { tokens = [1] } }
-    v[176:179] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 128, gds = false }, mod.memtoken = { tokens = [1] } }
-    v[180:183] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 160, gds = false }, mod.memtoken = { tokens = [1] } }
-    v[184:187] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 256, gds = false }, mod.memtoken = { tokens = [1] } }
-    v[188:191] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 288, gds = false }, mod.memtoken = { tokens = [1] } }
-    v[192:195] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 384, gds = false }, mod.memtoken = { tokens = [1] } }
-    v[196:199] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 416, gds = false }, mod.memtoken = { tokens = [1] } }
+    v[134:137] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 0, gds = false }, mod.gir_action = { action = 41, anchor = 41, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_gdelta = 1, access0_cross = 1 } }
+    v[138:141] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 32, gds = false }, mod.gir_action = { action = 42, anchor = 42, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_gdelta = 1, access0_cross = 1 } }
+    v[142:145] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 128, gds = false }, mod.gir_action = { action = 43, anchor = 43, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_gdelta = 1, access0_cross = 1 } }
+    v[146:149] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 160, gds = false }, mod.gir_action = { action = 44, anchor = 44, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_gdelta = 1, access0_cross = 1 } }
+    v[150:153] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 256, gds = false }, mod.gir_action = { action = 45, anchor = 45, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_gdelta = 1, access0_cross = 1 } }
+    v[154:157] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 288, gds = false }, mod.gir_action = { action = 46, anchor = 46, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_gdelta = 1, access0_cross = 1 } }
+    v[158:161] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 384, gds = false }, mod.gir_action = { action = 47, anchor = 47, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_gdelta = 1, access0_cross = 1 } }
+    v[162:165] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 416, gds = false }, mod.gir_action = { action = 48, anchor = 48, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_gdelta = 1, access0_cross = 1 } }
+    v[168:171] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 0, gds = false }, mod.gir_action = { action = 49, anchor = 49, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_gdelta = 1, access0_cross = 1 } }
+    v[172:175] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 32, gds = false }, mod.gir_action = { action = 50, anchor = 50, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_gdelta = 1, access0_cross = 1 } }
+    v[176:179] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 128, gds = false }, mod.gir_action = { action = 51, anchor = 51, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_gdelta = 1, access0_cross = 1 } }
+    v[180:183] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 160, gds = false }, mod.gir_action = { action = 52, anchor = 52, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_gdelta = 1, access0_cross = 1 } }
+    v[184:187] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 256, gds = false }, mod.gir_action = { action = 53, anchor = 53, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_gdelta = 1, access0_cross = 1 } }
+    v[188:191] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 288, gds = false }, mod.gir_action = { action = 54, anchor = 54, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_gdelta = 1, access0_cross = 1 } }
+    v[192:195] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 384, gds = false }, mod.gir_action = { action = 55, anchor = 55, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_gdelta = 1, access0_cross = 1 } }
+    v[196:199] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 416, gds = false }, mod.gir_action = { action = 56, anchor = 56, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_gdelta = 1, access0_cross = 1 } }
     s69, SCC0 = "st.s_add_u32"(LdsOneBlockSize, s69) { issueCycles = 1, latencyCycles = 2 }
     SCC0 = "st.s_cmp_eq_u32"(s69, LdsBlockEndSize) { issueCycles = 1, latencyCycles = 2 }
     s69 = "st.s_cmov_b32"(0, s69, SCC0) { issueCycles = 1, latencyCycles = 2 }
@@ -1095,22 +1087,22 @@ st.func @temp() {
     v[104:111] = "st.v_wmma_f32_16x16x32_bf16"(v[142:149], v[192:199], v[104:111]) { issueCycles = 1, latencyCycles = 8, mod.mfma = { reuseA = false, reuseB = false } }
     v[112:119] = "st.v_wmma_f32_16x16x32_bf16"(v[150:157], v[192:199], v[112:119]) { issueCycles = 1, latencyCycles = 8, mod.mfma = { reuseA = false, reuseB = false } }
     v[120:127] = "st.v_wmma_f32_16x16x32_bf16"(v[158:165], v[192:199], v[120:127]) { issueCycles = 1, latencyCycles = 8, mod.mfma = { reuseA = false, reuseB = false } }
-    v[134:137] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 64, gds = false }, mod.memtoken = { tokens = [1] } }
-    v[138:141] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 96, gds = false }, mod.memtoken = { tokens = [1] } }
-    v[142:145] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 192, gds = false }, mod.memtoken = { tokens = [1] } }
-    v[146:149] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 224, gds = false }, mod.memtoken = { tokens = [1] } }
-    v[150:153] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 320, gds = false }, mod.memtoken = { tokens = [1] } }
-    v[154:157] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 352, gds = false }, mod.memtoken = { tokens = [1] } }
-    v[158:161] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 448, gds = false }, mod.memtoken = { tokens = [1] } }
-    v[162:165] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 480, gds = false }, mod.memtoken = { tokens = [1] } }
-    v[168:171] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 64, gds = false }, mod.memtoken = { tokens = [1] } }
-    v[172:175] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 96, gds = false }, mod.memtoken = { tokens = [1] } }
-    v[176:179] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 192, gds = false }, mod.memtoken = { tokens = [1] } }
-    v[180:183] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 224, gds = false }, mod.memtoken = { tokens = [1] } }
-    v[184:187] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 320, gds = false }, mod.memtoken = { tokens = [1] } }
-    v[188:191] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 352, gds = false }, mod.memtoken = { tokens = [1] } }
-    v[192:195] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 448, gds = false }, mod.memtoken = { tokens = [1] } }
-    v[196:199] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 480, gds = false }, mod.memtoken = { tokens = [1] } }
+    v[134:137] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 64, gds = false }, mod.gir_action = { action = 57, anchor = 57, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_gdelta = 1, access0_cross = 1 } }
+    v[138:141] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 96, gds = false }, mod.gir_action = { action = 58, anchor = 58, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_gdelta = 1, access0_cross = 1 } }
+    v[142:145] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 192, gds = false }, mod.gir_action = { action = 59, anchor = 59, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_gdelta = 1, access0_cross = 1 } }
+    v[146:149] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 224, gds = false }, mod.gir_action = { action = 60, anchor = 60, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_gdelta = 1, access0_cross = 1 } }
+    v[150:153] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 320, gds = false }, mod.gir_action = { action = 61, anchor = 61, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_gdelta = 1, access0_cross = 1 } }
+    v[154:157] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 352, gds = false }, mod.gir_action = { action = 62, anchor = 62, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_gdelta = 1, access0_cross = 1 } }
+    v[158:161] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 448, gds = false }, mod.gir_action = { action = 63, anchor = 63, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_gdelta = 1, access0_cross = 1 } }
+    v[162:165] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 480, gds = false }, mod.gir_action = { action = 64, anchor = 64, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_gdelta = 1, access0_cross = 1 } }
+    v[168:171] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 64, gds = false }, mod.gir_action = { action = 65, anchor = 65, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_gdelta = 1, access0_cross = 1 } }
+    v[172:175] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 96, gds = false }, mod.gir_action = { action = 66, anchor = 66, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_gdelta = 1, access0_cross = 1 } }
+    v[176:179] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 192, gds = false }, mod.gir_action = { action = 67, anchor = 67, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_gdelta = 1, access0_cross = 1 } }
+    v[180:183] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 224, gds = false }, mod.gir_action = { action = 68, anchor = 68, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_gdelta = 1, access0_cross = 1 } }
+    v[184:187] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 320, gds = false }, mod.gir_action = { action = 69, anchor = 69, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_gdelta = 1, access0_cross = 1 } }
+    v[188:191] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 352, gds = false }, mod.gir_action = { action = 70, anchor = 70, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_gdelta = 1, access0_cross = 1 } }
+    v[192:195] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 448, gds = false }, mod.gir_action = { action = 71, anchor = 71, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_gdelta = 1, access0_cross = 1 } }
+    v[196:199] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 480, gds = false }, mod.gir_action = { action = 72, anchor = 72, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_gdelta = 1, access0_cross = 1 } }
     s68, SCC0 = "st.s_add_u32"(LdsOneBlockSize, s68) { issueCycles = 1, latencyCycles = 2 }
     SCC0 = "st.s_cmp_eq_u32"(s68, LdsBlockEndSize) { issueCycles = 1, latencyCycles = 2 }
     s68 = "st.s_cmov_b32"(0, s68, SCC0) { issueCycles = 1, latencyCycles = 2 }
@@ -1135,7 +1127,7 @@ st.func @temp() {
     v[120:127] = "st.v_wmma_f32_16x16x32_bf16"(v[158:165], v[192:199], v[120:127]) { issueCycles = 1, latencyCycles = 8, mod.mfma = { reuseA = false, reuseB = false } }
     s5, SCC0 = "st.s_and_b32"(s54, 0xfff) { issueCycles = 1, latencyCycles = 2 }
     SCC0 = "st.s_cmp_eq_u32"(s5, 1) { issueCycles = 1, latencyCycles = 2 }
-    "st.s_cbranch_scc0"(label_GSU_3, SCC0) { issueCycles = 1, latencyCycles = 1, mod.label = { label = "label_GSU_3", alignment = 1 } }
+    "st.s_cbranch_scc0"(label_GSU_3, SCC0) { issueCycles = 1, latencyCycles = 1, mod.label = { label = "label_GSU_3", alignment = 1 }, mod.gir_action = { action = 73, anchor = 73, kind = other } }
     s5 = "st.s_mov_b32"(0) { issueCycles = 1, latencyCycles = 2 }
     SCC0 = "st.s_cmp_eq_u32"(s45, s5) { issueCycles = 1, latencyCycles = 2 }
     "st.s_cbranch_scc0"(label_OptNLL_End, SCC0) { issueCycles = 1, latencyCycles = 1, mod.label = { label = "label_OptNLL_End", alignment = 1 } }
@@ -1157,24 +1149,22 @@ st.func @temp() {
     "st.s_cbranch_scc1"(label_OptNLL_End, SCC0) { issueCycles = 1, latencyCycles = 1, mod.label = { label = "label_OptNLL_End", alignment = 1 } }
     "st.s_wait_loadcnt"(0) { issueCycles = 1, latencyCycles = 1, mod.swaitcnt = { vlcnt = 0, vscnt = -1, dlcnt = -1, dscnt = -1, kmcnt = -1 } }
     "st.s_wait_tensorcnt"(0) { issueCycles = 1, latencyCycles = 1 }
-    "st.s_barrier_signal"(-1) { issueCycles = 1, latencyCycles = 11, mod.memtoken = { tokens = [2] } }
-    "st.s_barrier_wait"(-1) { issueCycles = 1, latencyCycles = 1, mod.memtoken = { tokens = [2] } }
-    v[134:137] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 0, gds = false }, mod.memtoken = { tokens = [2] } }
-    v[138:141] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 32, gds = false }, mod.memtoken = { tokens = [2] } }
-    v[142:145] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 128, gds = false }, mod.memtoken = { tokens = [2] } }
-    v[146:149] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 160, gds = false }, mod.memtoken = { tokens = [2] } }
-    v[150:153] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 256, gds = false }, mod.memtoken = { tokens = [2] } }
-    v[154:157] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 288, gds = false }, mod.memtoken = { tokens = [2] } }
-    v[158:161] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 384, gds = false }, mod.memtoken = { tokens = [2] } }
-    v[162:165] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 416, gds = false }, mod.memtoken = { tokens = [2] } }
-    v[168:171] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 0, gds = false }, mod.memtoken = { tokens = [2] } }
-    v[172:175] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 32, gds = false }, mod.memtoken = { tokens = [2] } }
-    v[176:179] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 128, gds = false }, mod.memtoken = { tokens = [2] } }
-    v[180:183] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 160, gds = false }, mod.memtoken = { tokens = [2] } }
-    v[184:187] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 256, gds = false }, mod.memtoken = { tokens = [2] } }
-    v[188:191] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 288, gds = false }, mod.memtoken = { tokens = [2] } }
-    v[192:195] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 384, gds = false }, mod.memtoken = { tokens = [2] } }
-    v[196:199] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 416, gds = false }, mod.memtoken = { tokens = [2] } }
+    v[134:137] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 0, gds = false }, mod.gir_action = { action = 74, anchor = 74, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
+    v[138:141] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 32, gds = false }, mod.gir_action = { action = 75, anchor = 75, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
+    v[142:145] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 128, gds = false }, mod.gir_action = { action = 76, anchor = 76, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
+    v[146:149] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 160, gds = false }, mod.gir_action = { action = 77, anchor = 77, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
+    v[150:153] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 256, gds = false }, mod.gir_action = { action = 78, anchor = 78, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
+    v[154:157] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 288, gds = false }, mod.gir_action = { action = 79, anchor = 79, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
+    v[158:161] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 384, gds = false }, mod.gir_action = { action = 80, anchor = 80, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
+    v[162:165] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 416, gds = false }, mod.gir_action = { action = 81, anchor = 81, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
+    v[168:171] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 0, gds = false }, mod.gir_action = { action = 82, anchor = 82, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
+    v[172:175] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 32, gds = false }, mod.gir_action = { action = 83, anchor = 83, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
+    v[176:179] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 128, gds = false }, mod.gir_action = { action = 84, anchor = 84, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
+    v[180:183] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 160, gds = false }, mod.gir_action = { action = 85, anchor = 85, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
+    v[184:187] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 256, gds = false }, mod.gir_action = { action = 86, anchor = 86, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
+    v[188:191] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 288, gds = false }, mod.gir_action = { action = 87, anchor = 87, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
+    v[192:195] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 384, gds = false }, mod.gir_action = { action = 88, anchor = 88, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
+    v[196:199] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 416, gds = false }, mod.gir_action = { action = 89, anchor = 89, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
     "st.s_wait_dscnt"(0) { issueCycles = 1, latencyCycles = 1, mod.swaitcnt = { vlcnt = -1, vscnt = -1, dlcnt = -1, dscnt = 0, kmcnt = -1 } }
     v[0:7] = "st.v_wmma_f32_16x16x32_bf16"(v[134:141], v[168:175], v[0:7]) { issueCycles = 1, latencyCycles = 8, mod.mfma = { reuseA = false, reuseB = false } }
     v[8:15] = "st.v_wmma_f32_16x16x32_bf16"(v[142:149], v[168:175], v[8:15]) { issueCycles = 1, latencyCycles = 8, mod.mfma = { reuseA = false, reuseB = false } }
@@ -1192,22 +1182,22 @@ st.func @temp() {
     v[104:111] = "st.v_wmma_f32_16x16x32_bf16"(v[142:149], v[192:199], v[104:111]) { issueCycles = 1, latencyCycles = 8, mod.mfma = { reuseA = false, reuseB = false } }
     v[112:119] = "st.v_wmma_f32_16x16x32_bf16"(v[150:157], v[192:199], v[112:119]) { issueCycles = 1, latencyCycles = 8, mod.mfma = { reuseA = false, reuseB = false } }
     v[120:127] = "st.v_wmma_f32_16x16x32_bf16"(v[158:165], v[192:199], v[120:127]) { issueCycles = 1, latencyCycles = 8, mod.mfma = { reuseA = false, reuseB = false } }
-    v[134:137] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 64, gds = false }, mod.memtoken = { tokens = [2] } }
-    v[138:141] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 96, gds = false }, mod.memtoken = { tokens = [2] } }
-    v[142:145] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 192, gds = false }, mod.memtoken = { tokens = [2] } }
-    v[146:149] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 224, gds = false }, mod.memtoken = { tokens = [2] } }
-    v[150:153] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 320, gds = false }, mod.memtoken = { tokens = [2] } }
-    v[154:157] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 352, gds = false }, mod.memtoken = { tokens = [2] } }
-    v[158:161] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 448, gds = false }, mod.memtoken = { tokens = [2] } }
-    v[162:165] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 480, gds = false }, mod.memtoken = { tokens = [2] } }
-    v[168:171] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 64, gds = false }, mod.memtoken = { tokens = [2] } }
-    v[172:175] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 96, gds = false }, mod.memtoken = { tokens = [2] } }
-    v[176:179] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 192, gds = false }, mod.memtoken = { tokens = [2] } }
-    v[180:183] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 224, gds = false }, mod.memtoken = { tokens = [2] } }
-    v[184:187] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 320, gds = false }, mod.memtoken = { tokens = [2] } }
-    v[188:191] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 352, gds = false }, mod.memtoken = { tokens = [2] } }
-    v[192:195] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 448, gds = false }, mod.memtoken = { tokens = [2] } }
-    v[196:199] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 480, gds = false }, mod.memtoken = { tokens = [2] } }
+    v[134:137] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 64, gds = false }, mod.gir_action = { action = 90, anchor = 90, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
+    v[138:141] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 96, gds = false }, mod.gir_action = { action = 91, anchor = 91, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
+    v[142:145] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 192, gds = false }, mod.gir_action = { action = 92, anchor = 92, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
+    v[146:149] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 224, gds = false }, mod.gir_action = { action = 93, anchor = 93, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
+    v[150:153] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 320, gds = false }, mod.gir_action = { action = 94, anchor = 94, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
+    v[154:157] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 352, gds = false }, mod.gir_action = { action = 95, anchor = 95, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
+    v[158:161] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 448, gds = false }, mod.gir_action = { action = 96, anchor = 96, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
+    v[162:165] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 480, gds = false }, mod.gir_action = { action = 97, anchor = 97, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
+    v[168:171] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 64, gds = false }, mod.gir_action = { action = 98, anchor = 98, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
+    v[172:175] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 96, gds = false }, mod.gir_action = { action = 99, anchor = 99, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
+    v[176:179] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 192, gds = false }, mod.gir_action = { action = 100, anchor = 100, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
+    v[180:183] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 224, gds = false }, mod.gir_action = { action = 101, anchor = 101, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
+    v[184:187] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 320, gds = false }, mod.gir_action = { action = 102, anchor = 102, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
+    v[188:191] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 352, gds = false }, mod.gir_action = { action = 103, anchor = 103, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
+    v[192:195] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 448, gds = false }, mod.gir_action = { action = 104, anchor = 104, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
+    v[196:199] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 480, gds = false }, mod.gir_action = { action = 105, anchor = 105, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
     s68, SCC0 = "st.s_add_u32"(LdsOneBlockSize, s68) { issueCycles = 1, latencyCycles = 2 }
     SCC0 = "st.s_cmp_eq_u32"(s68, LdsBlockEndSize) { issueCycles = 1, latencyCycles = 2 }
     s68 = "st.s_cmov_b32"(0, s68, SCC0) { issueCycles = 1, latencyCycles = 2 }
@@ -1473,24 +1463,22 @@ st.func @temp() {
     "st.s_endpgm"() { issueCycles = 1, latencyCycles = 1 }
     "st.s_wait_loadcnt"(0) { issueCycles = 1, latencyCycles = 1, mod.swaitcnt = { vlcnt = 0, vscnt = -1, dlcnt = -1, dscnt = -1, kmcnt = -1 } }
     "st.s_wait_tensorcnt"(0) { issueCycles = 1, latencyCycles = 1 }
-    "st.s_barrier_signal"(-1) { issueCycles = 1, latencyCycles = 11, mod.memtoken = { tokens = [2] } }
-    "st.s_barrier_wait"(-1) { issueCycles = 1, latencyCycles = 1, mod.memtoken = { tokens = [2] } }
-    v[134:137] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 0, gds = false }, mod.memtoken = { tokens = [2] } }
-    v[138:141] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 32, gds = false }, mod.memtoken = { tokens = [2] } }
-    v[142:145] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 128, gds = false }, mod.memtoken = { tokens = [2] } }
-    v[146:149] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 160, gds = false }, mod.memtoken = { tokens = [2] } }
-    v[150:153] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 256, gds = false }, mod.memtoken = { tokens = [2] } }
-    v[154:157] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 288, gds = false }, mod.memtoken = { tokens = [2] } }
-    v[158:161] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 384, gds = false }, mod.memtoken = { tokens = [2] } }
-    v[162:165] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 416, gds = false }, mod.memtoken = { tokens = [2] } }
-    v[168:171] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 0, gds = false }, mod.memtoken = { tokens = [2] } }
-    v[172:175] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 32, gds = false }, mod.memtoken = { tokens = [2] } }
-    v[176:179] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 128, gds = false }, mod.memtoken = { tokens = [2] } }
-    v[180:183] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 160, gds = false }, mod.memtoken = { tokens = [2] } }
-    v[184:187] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 256, gds = false }, mod.memtoken = { tokens = [2] } }
-    v[188:191] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 288, gds = false }, mod.memtoken = { tokens = [2] } }
-    v[192:195] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 384, gds = false }, mod.memtoken = { tokens = [2] } }
-    v[196:199] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 416, gds = false }, mod.memtoken = { tokens = [2] } }
+    v[134:137] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 0, gds = false }, mod.gir_action = { action = 106, anchor = 106, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
+    v[138:141] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 32, gds = false }, mod.gir_action = { action = 107, anchor = 107, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
+    v[142:145] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 128, gds = false }, mod.gir_action = { action = 108, anchor = 108, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
+    v[146:149] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 160, gds = false }, mod.gir_action = { action = 109, anchor = 109, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
+    v[150:153] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 256, gds = false }, mod.gir_action = { action = 110, anchor = 110, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
+    v[154:157] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 288, gds = false }, mod.gir_action = { action = 111, anchor = 111, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
+    v[158:161] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 384, gds = false }, mod.gir_action = { action = 112, anchor = 112, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
+    v[162:165] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 416, gds = false }, mod.gir_action = { action = 113, anchor = 113, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
+    v[168:171] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 0, gds = false }, mod.gir_action = { action = 114, anchor = 114, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
+    v[172:175] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 32, gds = false }, mod.gir_action = { action = 115, anchor = 115, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
+    v[176:179] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 128, gds = false }, mod.gir_action = { action = 116, anchor = 116, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
+    v[180:183] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 160, gds = false }, mod.gir_action = { action = 117, anchor = 117, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
+    v[184:187] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 256, gds = false }, mod.gir_action = { action = 118, anchor = 118, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
+    v[188:191] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 288, gds = false }, mod.gir_action = { action = 119, anchor = 119, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
+    v[192:195] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 384, gds = false }, mod.gir_action = { action = 120, anchor = 120, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
+    v[196:199] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 416, gds = false }, mod.gir_action = { action = 121, anchor = 121, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
     "st.s_wait_dscnt"(0) { issueCycles = 1, latencyCycles = 1, mod.swaitcnt = { vlcnt = -1, vscnt = -1, dlcnt = -1, dscnt = 0, kmcnt = -1 } }
     v[0:7] = "st.v_wmma_f32_16x16x32_bf16"(v[134:141], v[168:175], v[0:7]) { issueCycles = 1, latencyCycles = 8, mod.mfma = { reuseA = false, reuseB = false } }
     v[8:15] = "st.v_wmma_f32_16x16x32_bf16"(v[142:149], v[168:175], v[8:15]) { issueCycles = 1, latencyCycles = 8, mod.mfma = { reuseA = false, reuseB = false } }
@@ -1508,22 +1496,22 @@ st.func @temp() {
     v[104:111] = "st.v_wmma_f32_16x16x32_bf16"(v[142:149], v[192:199], v[104:111]) { issueCycles = 1, latencyCycles = 8, mod.mfma = { reuseA = false, reuseB = false } }
     v[112:119] = "st.v_wmma_f32_16x16x32_bf16"(v[150:157], v[192:199], v[112:119]) { issueCycles = 1, latencyCycles = 8, mod.mfma = { reuseA = false, reuseB = false } }
     v[120:127] = "st.v_wmma_f32_16x16x32_bf16"(v[158:165], v[192:199], v[120:127]) { issueCycles = 1, latencyCycles = 8, mod.mfma = { reuseA = false, reuseB = false } }
-    v[134:137] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 64, gds = false }, mod.memtoken = { tokens = [2] } }
-    v[138:141] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 96, gds = false }, mod.memtoken = { tokens = [2] } }
-    v[142:145] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 192, gds = false }, mod.memtoken = { tokens = [2] } }
-    v[146:149] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 224, gds = false }, mod.memtoken = { tokens = [2] } }
-    v[150:153] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 320, gds = false }, mod.memtoken = { tokens = [2] } }
-    v[154:157] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 352, gds = false }, mod.memtoken = { tokens = [2] } }
-    v[158:161] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 448, gds = false }, mod.memtoken = { tokens = [2] } }
-    v[162:165] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 480, gds = false }, mod.memtoken = { tokens = [2] } }
-    v[168:171] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 64, gds = false }, mod.memtoken = { tokens = [2] } }
-    v[172:175] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 96, gds = false }, mod.memtoken = { tokens = [2] } }
-    v[176:179] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 192, gds = false }, mod.memtoken = { tokens = [2] } }
-    v[180:183] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 224, gds = false }, mod.memtoken = { tokens = [2] } }
-    v[184:187] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 320, gds = false }, mod.memtoken = { tokens = [2] } }
-    v[188:191] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 352, gds = false }, mod.memtoken = { tokens = [2] } }
-    v[192:195] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 448, gds = false }, mod.memtoken = { tokens = [2] } }
-    v[196:199] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 480, gds = false }, mod.memtoken = { tokens = [2] } }
+    v[134:137] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 64, gds = false }, mod.gir_action = { action = 122, anchor = 122, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
+    v[138:141] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 96, gds = false }, mod.gir_action = { action = 123, anchor = 123, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
+    v[142:145] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 192, gds = false }, mod.gir_action = { action = 124, anchor = 124, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
+    v[146:149] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 224, gds = false }, mod.gir_action = { action = 125, anchor = 125, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
+    v[150:153] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 320, gds = false }, mod.gir_action = { action = 126, anchor = 126, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
+    v[154:157] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 352, gds = false }, mod.gir_action = { action = 127, anchor = 127, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
+    v[158:161] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 448, gds = false }, mod.gir_action = { action = 128, anchor = 128, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
+    v[162:165] = "st.ds_load_b128"(v130) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 480, gds = false }, mod.gir_action = { action = 129, anchor = 129, kind = ds, access0_write = 0, access0_operand = 0, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
+    v[168:171] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 64, gds = false }, mod.gir_action = { action = 130, anchor = 130, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
+    v[172:175] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 96, gds = false }, mod.gir_action = { action = 131, anchor = 131, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
+    v[176:179] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 192, gds = false }, mod.gir_action = { action = 132, anchor = 132, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
+    v[180:183] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 224, gds = false }, mod.gir_action = { action = 133, anchor = 133, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
+    v[184:187] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 320, gds = false }, mod.gir_action = { action = 134, anchor = 134, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
+    v[188:191] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 352, gds = false }, mod.gir_action = { action = 135, anchor = 135, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
+    v[192:195] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 448, gds = false }, mod.gir_action = { action = 136, anchor = 136, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
+    v[196:199] = "st.ds_load_b128"(v131) { issueCycles = 1, latencyCycles = 56, mod.ds = { na = 1, offset = 480, gds = false }, mod.gir_action = { action = 137, anchor = 137, kind = ds, access0_write = 0, access0_operand = 1, access0_ring = 3, access0_gen = 0, access0_gdelta = 2, access0_cross = 1 } }
     s68, SCC0 = "st.s_add_u32"(LdsOneBlockSize, s68) { issueCycles = 1, latencyCycles = 2 }
     SCC0 = "st.s_cmp_eq_u32"(s68, LdsBlockEndSize) { issueCycles = 1, latencyCycles = 2 }
     s68 = "st.s_cmov_b32"(0, s68, SCC0) { issueCycles = 1, latencyCycles = 2 }
