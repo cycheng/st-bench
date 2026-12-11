@@ -23,11 +23,17 @@ FIELDS = [
 ]
 LEGACY_SAMPLE_FIELDS = ["commit", "test", "run", "status", "score"]
 SAMPLE_FIELDS = [*LEGACY_SAMPLE_FIELDS, "time-us"]
-PM_FIELDS = [
+LEGACY_PM_FIELDS = [
     "commit-id", "test", "attempt", "run", "pm-log", "sample-count",
     "interval-sample-count", "used-sample-count",
     "all-xcd-min", "warning",
 ]
+PM_CLOCK_NAMES = ["fclk-aid0", "gl2clk-aid0", "fclk-aid1", "gl2clk-aid1"]
+PM_CLOCK_STATS = ["min", "avg", "max"]
+PM_CLOCK_FIELDS = [
+    f"{clock}-{stat}" for clock in PM_CLOCK_NAMES for stat in PM_CLOCK_STATS
+]
+PM_FIELDS = [*LEGACY_PM_FIELDS, *PM_CLOCK_FIELDS]
 DONE = {"passed", "validation-failed", "execution-failed", "asm-skipped"}
 LEGACY_DONE = {"no-score"}
 RERUN_FAILED_STATUSES = {"validation-failed", "execution-failed", "no-score"}
@@ -139,9 +145,14 @@ def read_pm_rows(path: Path) -> list[dict[str, str]]:
         return []
     with path.open(encoding="utf-8", newline="") as stream:
         reader = csv.DictReader(stream)
-        if reader.fieldnames != PM_FIELDS:
+        if reader.fieldnames not in (LEGACY_PM_FIELDS, PM_FIELDS):
             raise SystemExit(f"Unexpected pm-summary.csv columns in {path}")
-        return list(reader)
+        rows = list(reader)
+    if reader.fieldnames == LEGACY_PM_FIELDS:
+        for row in rows:
+            for field in PM_CLOCK_FIELDS:
+                row[field] = ""
+    return rows
 
 
 def write_pm_rows(path: Path, rows: list[dict[str, str]]) -> None:
@@ -284,6 +295,15 @@ def pm_busy_columns(gpu_index: int) -> list[str]:
     ]
 
 
+def pm_clock_columns(gpu_index: int) -> dict[str, str]:
+    return {
+        "fclk-aid0": f"GPU{gpu_index} Post Deep Sleep VDDX Frequencies FCLK AID0",
+        "gl2clk-aid0": f"GPU{gpu_index} Post Deep Sleep VDDX Frequencies GL2CLK AID0",
+        "fclk-aid1": f"GPU{gpu_index} Post Deep Sleep VDDX Frequencies FCLK AID1",
+        "gl2clk-aid1": f"GPU{gpu_index} Post Deep Sleep VDDX Frequencies GL2CLK AID1",
+    }
+
+
 def gpu_indexes_in_pm_log(fieldnames: list[str] | None) -> list[int]:
     if not fieldnames:
         return []
@@ -341,6 +361,17 @@ def longest_active_interval(
     return (best[0], best[1]) if best is not None else None
 
 
+def finite_stats(values: list[float | None]) -> dict[str, str]:
+    finite = [value for value in values if value is not None]
+    if not finite:
+        return {"min": "", "avg": "", "max": ""}
+    return {
+        "min": f"{min(finite):.9g}",
+        "avg": f"{sum(finite) / len(finite):.9g}",
+        "max": f"{max(finite):.9g}",
+    }
+
+
 def record_pm(args: argparse.Namespace) -> None:
     output = args.output.resolve()
     log_path = args.log.resolve()
@@ -349,6 +380,9 @@ def record_pm(args: argparse.Namespace) -> None:
 
     frequency_samples: list[list[float | None]] = []
     activity: list[float | None] = []
+    clock_samples: dict[str, list[float | None]] = {
+        clock: [] for clock in PM_CLOCK_NAMES
+    }
     sample_count = 0
     with log_path.open(encoding="utf-8", errors="replace", newline="") as stream:
         reader = csv.DictReader(stream)
@@ -362,6 +396,11 @@ def record_pm(args: argparse.Namespace) -> None:
             )
         selected_gpu = int(re.match(r"GPU(\d+)", frequency_columns[0]).group(1))
         busy_columns = pm_busy_columns(selected_gpu)
+        clock_columns = {
+            clock: column
+            for clock, column in pm_clock_columns(selected_gpu).items()
+            if column in reader.fieldnames
+        }
         if any(column not in reader.fieldnames for column in busy_columns):
             raise SystemExit(
                 f"PM log is missing one or more GPU{args.gpu} XCD Busy "
@@ -377,6 +416,14 @@ def record_pm(args: argparse.Namespace) -> None:
                     value = math.nan
                 frequency_sample.append(value if math.isfinite(value) else None)
             frequency_samples.append(frequency_sample)
+
+            for clock in PM_CLOCK_NAMES:
+                column = clock_columns.get(clock)
+                try:
+                    value = float(row[column]) if column else math.nan
+                except (TypeError, ValueError):
+                    value = math.nan
+                clock_samples[clock].append(value if math.isfinite(value) else None)
 
             busy_values: list[float] = []
             for column in busy_columns:
@@ -402,6 +449,7 @@ def record_pm(args: argparse.Namespace) -> None:
     interval = longest_active_interval(activity)
     if interval is None:
         selected_samples: list[list[float | None]] = []
+        selected_clock_samples = {clock: [] for clock in PM_CLOCK_NAMES}
         warning = (
             "no active interval with average XCD busy "
             f">= {PM_ACTIVE_BUSY_THRESHOLD:g}%"
@@ -409,6 +457,10 @@ def record_pm(args: argparse.Namespace) -> None:
     else:
         begin, end = interval
         selected_samples = frequency_samples[begin:end]
+        selected_clock_samples = {
+            clock: samples[begin:end]
+            for clock, samples in clock_samples.items()
+        }
     interval_sample_count = len(selected_samples)
     if selected_samples and interval_sample_count < PM_MIN_ACTIVE_SAMPLES:
         warning = (
@@ -447,6 +499,10 @@ def record_pm(args: argparse.Namespace) -> None:
         "all-xcd-min": all_xcd_min,
         "warning": warning,
     }
+    for clock in PM_CLOCK_NAMES:
+        stats = finite_stats(selected_clock_samples[clock])
+        for stat in PM_CLOCK_STATS:
+            row[f"{clock}-{stat}"] = stats[stat]
 
     summary_path = output / "pm-summary.csv"
     rows = [
@@ -957,6 +1013,8 @@ def format_summary(
     average_rows: list[list[str]],
     pm_header: list[str],
     pm_minimum_rows: list[list[str]],
+    pm_clock_header: list[str],
+    pm_clock_rows: list[list[str]],
 ) -> str:
     sections = [
         "Best",
@@ -970,6 +1028,13 @@ def format_summary(
             "",
             "PM Post Deep Sleep Freq minimum (best benchmark run)",
             format_table(pm_header, pm_minimum_rows).rstrip("\n"),
+            "PM annotation: * active interval was too short or incomplete",
+        ])
+    if pm_clock_rows:
+        sections.extend([
+            "",
+            "PM FCLK/GL2CLK min/avg/max (best benchmark run; MHz)",
+            format_table(pm_clock_header, pm_clock_rows).rstrip("\n"),
             "PM annotation: * active interval was too short or incomplete",
         ])
     sections.extend([
@@ -1091,6 +1156,7 @@ def reports(args: argparse.Namespace) -> None:
     time_minimum_rows: list[list[str]] = []
     time_average_rows: list[list[str]] = []
     pm_minimum_rows: list[list[str]] = []
+    pm_clock_rows: list[list[str]] = []
     pm_tests = pm_table_tests(tests, latest_pm_rows)
     statistics_rows = [[
         "commit-id", "source", "test", "unit", "count",
@@ -1214,12 +1280,38 @@ def reports(args: argparse.Namespace) -> None:
                 if best_pm_row["warning"]:
                     pm_value += "*"
             pm_values_for_commit.append(pm_value)
+            if best_pm_row is not None:
+                for clock in PM_CLOCK_NAMES:
+                    clock_values = [
+                        best_pm_row[f"{clock}-{stat}"]
+                        for stat in PM_CLOCK_STATS
+                    ]
+                    if any(numeric_value(value) is not None for value in clock_values):
+                        warning = "*" if best_pm_row["warning"] else ""
+                        pm_clock_rows.append([
+                            first["short_commit"],
+                            first["source"],
+                            test,
+                            f"run {best_pm_row['run']}",
+                            clock.upper().replace("-", " "),
+                            *[
+                                f"{numeric_value(value):.9g}"
+                                if numeric_value(value) is not None
+                                else ""
+                                for value in clock_values
+                            ],
+                            warning,
+                        ])
         if has_pm_value:
             pm_minimum_rows.append([
                 first["short_commit"], first["source"], *pm_values_for_commit,
             ])
     header = ["commit-id", "source", *tests]
     pm_header = ["commit-id", "source", *pm_tests]
+    pm_clock_header = [
+        "commit-id", "source", "test", "run", "clock",
+        "min MHz", "avg MHz", "max MHz", "note",
+    ]
     atomic_write(
         output / "results.csv",
         lambda stream: csv.writer(stream, lineterminator="\n").writerows([header, *commit_rows]),
@@ -1230,6 +1322,7 @@ def reports(args: argparse.Namespace) -> None:
             format_summary(
                 header, commit_rows, header, average_rows,
                 pm_header, pm_minimum_rows,
+                pm_clock_header, pm_clock_rows,
             )
         ),
     )
