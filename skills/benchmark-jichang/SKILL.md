@@ -132,6 +132,17 @@ Run the clone from the parent of `rocm_libraries_path`. If the target directory 
 
 If the repo already exists but a sparse path is missing, run only the matching `git sparse-checkout add` lines inside it. Do not clone again.
 
+Newer hipBLASLt CMake expects the shared top-level `cmake/` directory. If a
+sparse checkout build fails with missing
+`cmake/modules/rocm_libraries_version_resource.cmake`, add `cmake` to the sparse
+checkout and verify the file exists:
+
+```
+cd <rocm_libraries_path>
+git sparse-checkout add cmake
+test -f cmake/modules/rocm_libraries_version_resource.cmake
+```
+
 When the tree already exists, ask before fetching. Stop until the user says yes. Do not fetch, pull, merge, or reset on your own.
 
 After the user says yes, run this inside `rocm_libraries_path`:
@@ -191,6 +202,30 @@ Run cmake from `<rocm_libraries_path>/projects/hipblaslt`. Do not pass `--system
 Wait until the build exits. `Tensile.sh` must invoke `$HOME/venv-tensile/bin/python`. With that interpreter and the `PYTHONPATH` from `Tensile.sh`, `from rocisa import rocIsa` and `from Tensile import Tensile` must succeed, and `sys.meta_path` must not contain `ScikitBuildRedirectingFinder`. `rocisa.__file__` must be under `build_dir`.
 
 Do not tell the user to `source` the venv before `run-single-yaml.sh` or `benchmark-jichang-commits.sh`. Those scripts call `Tensile.sh`, which uses the venv interpreter by absolute path.
+
+Newer `rocm-libraries` revisions can also fail when the source tree is newer
+than the reused build-tree extension:
+
+```
+ImportError: rocisa C++ sources are newer than the built _rocisa.so
+Rebuild: invoke rocisa
+```
+
+A clean rebuild should fix it. For the existing benchmark build tree, the faster
+targeted fix is to overwrite the build-tree `rocisa` package using the same
+Python that `Tensile.sh` runs. For the default release build:
+
+```
+cd <rocm_libraries_path>/projects/hipblaslt/tensilelite
+/usr/bin/python3 -m pip install --no-deps --force-reinstall --upgrade \
+  --target new_rel_build_mi450/tensilelite/rocisa ./rocisa
+
+PYTHONPATH=<build_dir>/tensilelite/rocisa:<build_dir>/tensilelite:<rocm_libraries_path>/projects/hipblaslt/tensilelite:<rocm_libraries_path>/projects/hipblaslt/tensilelite/rocisa_stinkytofu_adaptor \
+  /usr/bin/python3 -c 'from rocisa import rocIsa; print("rocisa_import_ok")'
+```
+
+If `Tensile.sh` uses a venv Python instead of `/usr/bin/python3`, use that
+interpreter for both commands.
 
 After the client exists, check that it can load `libomp.so`:
 
@@ -382,6 +417,18 @@ that section, and mention the `PM annotation` if present. A warning such as
 but should be treated as a weak sanity check rather than a robust clock
 measurement. `pm-summary.csv` contains the per-test `sample-count`,
 `interval-sample-count`, `used-sample-count`, and `all-xcd-min` values.
+
+For MAB PM logging, `summary.txt` may also include
+`PM FCLK/GL2CLK min/avg/max (best benchmark run; MHz)`. Keep that raw
+summary-log detail for both AID0 and AID1. `GL2CLK` is the L2 clock signal to
+inspect when the user asks about L2CLK. When reporting compact clock data in
+chat or an Excel table, collapse conservatively:
+
+- `FCLK min = min(FCLK AID0 min, FCLK AID1 min)`
+- `GL2CLK min = min(GL2CLK AID0 min, GL2CLK AID1 min)`
+
+Include `GPU freq` from the `PM Post Deep Sleep Freq minimum` section when the
+user asks for clock data. Convert MHz to GHz when the user asks for GHz.
 
 For compact MAF/MAB reporting:
 
