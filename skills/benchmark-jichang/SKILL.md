@@ -34,6 +34,62 @@ Copy and update this checklist:
 - [ ] 8. Dump summary.txt
 ```
 
+## Fresh Developer Agent Prompt
+
+One-sentence prompt for new users:
+
+```text
+Use the benchmark-jichang skill to run the standard GFX1250 MAF/MAB/Medium benchmark on <host> GPU <gpu-index>, repeat 3, validate-first-only, PM log MAF/MAB only, handle required ROCm-Libraries build fixes, and report results using the project's standard tables.
+```
+
+Full prompt template:
+
+```text
+Use the benchmark-jichang / st-bench workflow.
+
+I want to benchmark GFX1250 YAMLs on <host> GPU <gpu-index>.
+
+Categories to run:
+- MAF
+- MAB
+- Medium
+
+Run policy:
+- repeat 3
+- use --validate-first-only unless I explicitly say no validation
+- run MAF and MAB separately
+- enable PM logging for MAF and MAB
+- do NOT enable PM logging for Medium
+- keep raw PM logs for MAF/MAB
+- use --rerun-failed when resuming
+- do not run smoke tests unless something is missing or broken
+
+Important MAB PM logging rule:
+- For MAB FP4 YAMLs, use EnqueuesPerSync=5000 when PM logging is enabled, otherwise the PM effective clock samples may be too few or not meaningful.
+- Do not change NumWarmups unless I explicitly ask.
+- If the repo has *_eps5000.yaml FP4 MAB YAMLs, use those for PM-logged MAB FP4 runs.
+- If not, create runtime YAML copies for MAB FP4/NVFP4 with EnqueuesPerSync=5000 and clearly report which YAMLs were patched.
+
+Before running:
+- confirm st-bench and rocm-libraries paths
+- confirm test-silicon-rel.cfg uses HIP_VISIBLE_DEVICES=<gpu-index>
+- confirm /opt/amd-apps/agt_internal/agt_internal exists and sudo -n works before enabling PM logging
+- if newer rocm-libraries fails due missing cmake/modules/rocm_libraries_version_resource.cmake, add cmake to sparse checkout
+- if Tensile fails with stale _rocisa.so, reinstall rocisa into the build tree and verify rocisa_import_ok
+
+Report result:
+- include output directories
+- include rocm-libraries commit and st-bench commit
+- include failures first, if any
+- for MAF: report best/avg/std PF/s and PM freq
+- for MAB: report best/avg/std TB/s, min/avg/std execution time us
+- for MAB PM clocks: keep full AID0/AID1 min/avg/max in summary log, but in the chat report use compact GHz:
+  GPU freq GHz, FCLK min GHz = min(AID0 min, AID1 min), GL2CLK min GHz = min(AID0 min, AID1 min)
+- GL2CLK is the L2 clock signal
+- for Medium: report performance only; PM logging is unnecessary
+- use markdown tables unless I ask for ASCII or Excel format
+```
+
 ## 1. Locate benchmark checkout
 
 Find the directory that contains `scripts/benchmark-jichang-commits.sh`.
@@ -429,6 +485,10 @@ chat or an Excel table, collapse conservatively:
 
 Include `GPU freq` from the `PM Post Deep Sleep Freq minimum` section when the
 user asks for clock data. Convert MHz to GHz when the user asks for GHz.
+When PM logging MAB FP4 YAMLs, use `EnqueuesPerSync=5000`; otherwise the PM
+effective clock samples can be too few or not meaningful. Prefer existing
+`*_eps5000.yaml` variants when available, or make a runtime YAML copy that
+changes only `EnqueuesPerSync`.
 
 For compact MAF/MAB reporting:
 
